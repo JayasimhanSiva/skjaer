@@ -1,0 +1,13 @@
+/* 15:36. The drops, as near as the camera comes. */
+#rain .view{--fx:.62;--fy:.6}
+/* as little as the letters need: the drops are the picture */
+#rain .shade{position:absolute;inset:64% 0 0;z-index:1;opacity:calc(var(--say)*.45);background:var(--fade) 0 0/8px 100% repeat-x;pointer-events:none}
+.shell{position:absolute;inset:0;z-index:1;width:100%;border:0;background:none;cursor:pointer;-webkit-tap-highlight-color:transparent}.shell:focus-visible{outline-offset:-10px}
+.pour{position:absolute;z-index:2;left:var(--pad);right:var(--pad);bottom:calc(var(--sill) + clamp(14px,3.6svh,44px));display:flex;align-items:flex-end;justify-content:space-between;gap:24px;color:#f4f7f8;pointer-events:none}
+.pour h2{font-size:clamp(4rem,11.4vw,14rem);margin-left:-.05em}#rain .view .pour h2{letter-spacing:-.035em;line-height:.84}
+.pour p{padding-bottom:.35em}.pour p span{display:block}
+/* the drops stand (index.jsx, still). The second line is the phone, as in core/env.js */
+#rain .still-l{display:none}
+@media (max-width:760px) and (max-aspect-ratio:1/1){#rain .still-l{display:block}#rain .still-p{display:none}}
+@media (max-width:1000px){.pour{display:block}.pour p{margin-top:14px;padding:0}}
+@media (max-width:760px) and (max-aspect-ratio:1/1){#rain .view{--fx:.7}#rain .shade{inset:60% 0 0;opacity:calc(var(--say)*.7)}.pour h2{font-size:18vw}}

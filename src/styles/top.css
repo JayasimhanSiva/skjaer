@@ -1,0 +1,48 @@
+/* The header: words on the picture, no strip, no blur, no line. Dark or light, decided by what lies under it (core/day.js, ink) */
+.top{--dark:#161b22;--light:#f7f5f1;position:fixed;inset:0 0 auto;z-index:12;height:var(--head);padding:0 var(--pad);display:flex;align-items:center;gap:clamp(22px,2.6vw,44px);pointer-events:none;view-transition-name:top}
+.top>*{color:var(--dark);transition:color .2s;pointer-events:auto;text-decoration:none;white-space:nowrap;-webkit-tap-highlight-color:transparent}
+.top>[data-ink=light]{color:var(--light)}
+/* in a move: both inks a trace stronger, one for the wordmark and one for the other words (core/head.js). No glow round the letters: on a plain ground it reads as dirt */
+.top.far{--dark:#0a0d11;--light:#fff}.top.far>*{transition:color .25s,opacity .3s,visibility .3s}
+.mark{font:500 1.5rem/1 Jost,sans-serif;letter-spacing:.2em;padding:14px 0;margin-right:auto}
+/* over the strips of the opening it is printed like the headline: every hour in its own ink. --m1 to --m3: the edges, in px of the word (ui/top.js). What stands here is for the first frame, before any script */
+.mark{--ink-midday:url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAIAAAACCAYAAABytg0kAAAAFElEQVR42mMUk1b6z8DAwMDEAAUAE0wBVqDcJ00AAAAASUVORK5CYII=);--m1:var(--page,100vw);--m2:var(--page,100vw);--m3:var(--page,100vw)}.top>.mark.strips,div>.mark.strips{color:transparent;background:var(--i1,var(--ink-midday)) 0 0/max(0px,var(--m1)) 100% no-repeat,var(--i2,var(--ink-evening)) 0 0/max(0px,var(--m2)) 100% no-repeat,var(--i3,var(--ink-night)) 0 0/max(0px,var(--m3)) 100% no-repeat,var(--i4,var(--ink-dawn)) 0 0/100% 100% no-repeat;-webkit-background-clip:text;background-clip:text}
+.word{font-size:1.125rem;line-height:1;font-weight:560;padding:14px 0;min-width:44px;background-color:transparent;border:0;cursor:pointer;text-align:right}
+/* large text by the rule (18.7 px, bold), at every width alike: in the moves they stand on busy ground */
+@media (min-width:700px){.word:not(.moves){font-size:max(18.72px,1.17rem);font-weight:700}}
+.word.buy{transition:color .2s,opacity .3s,visibility .3s}
+/* the bag has a place as soon as something is in it. Before that it is only where the wave of the button is going */
+.word.bag:not(.has){position:absolute;right:calc(var(--pad) + 4.4rem);visibility:hidden}
+.word.menu{display:grid;justify-items:end}.menu span{grid-area:1/1;transition:opacity .12s,translate .35s var(--ease)}.menu span+span{opacity:0;translate:0 60%}
+.menu[aria-expanded=true] span{opacity:0;translate:0 -60%}.menu[aria-expanded=true] span+span{transition:opacity .2s .15s,translate .35s .06s var(--ease)}.menu[aria-expanded=false] span:first-child{transition:opacity .15s .08s,translate .3s var(--ease)}.menu[aria-expanded=true] span+span{opacity:1;translate:0 0}
+.word.plain{display:none}
+/* only in the open menu: whether the camera moves, and whether the sea does */
+.aside{display:none;position:absolute;--gap:clamp(22px,2.6vw,44px);--by:calc(6.2rem + 2*var(--gap));right:calc(var(--pad) + var(--by));gap:clamp(20px,2.2vw,36px)}.top>.aside{pointer-events:none}.aside .word{color:inherit;pointer-events:auto}.top.open .aside{display:flex}.top.leaving .aside{visibility:hidden}[data-motion=less] .sea{display:none}
+.moves{display:flex;gap:.7em}.word.moves::after{content:none}.moves span{position:relative;font-weight:480;text-align:left}.moves span:first-child,.moves .now{font-weight:560}.moves span:nth-child(2){min-width:1.42em}.moves span:nth-child(3){min-width:1.55em}
+.moves span+span::after{content:'';position:absolute;left:0;right:0;bottom:-.3em;height:2px;background:currentColor;transform:scaleX(0);transform-origin:0 50%;transition:transform .25s var(--ease)}@media (hover:hover){.moves:hover span+span::after{transform:scaleX(.5)}}.moves .now.now::after{transform:none}
+.top:has(.has) .aside{--by:calc(9.4rem + 3*var(--gap))}.top.open .aside{animation:come .25s .13s both}@media (min-width:761px),(min-aspect-ratio:1/1){.top.calm.open .aside{animation-delay:.3s}.top.calm.open>.aside{color:var(--light);transition:none}}@keyframes come{from{opacity:0}}
+/* the menu (ui/menu.js). Every slice is as large as the window and lies on the one before it */
+.nine{position:fixed;inset:0 0 auto;height:100lvh;z-index:11;overflow:hidden;visibility:hidden;touch-action:none;user-select:none;contain:strict}
+.nine.on{visibility:visible}.nine.warm{visibility:visible;opacity:.002;pointer-events:none}.nine.leaving{pointer-events:none}.nine.warm a.later{visibility:hidden}
+.nine a{position:absolute;inset:0;overflow:hidden;color:#f7f5f1;text-decoration:none;outline:none;will-change:transform}
+.nine i{position:absolute;inset:0;background:#23282e center/cover;will-change:transform}.nine img{display:block;width:100%;height:100%;object-fit:cover}
+.nine a span{position:absolute;opacity:0}.nine b{pointer-events:none;color:#f7f5f1;top:auto;position:absolute;left:14px;bottom:calc(30px + var(--bar));font-weight:500;font-variation-settings:'FLAR' 100;font-size:clamp(1.0625rem,1.667vw,2.125rem);line-height:1.2;letter-spacing:-.018em;white-space:nowrap;opacity:0;will-change:transform,opacity;z-index:20}
+/* a name needs some shade where its own picture is light: as much as DIM in ui/menu.js says. It comes with the menu and goes with it */
+.nine u{position:absolute;right:0;top:0;width:min(100%,70rem);height:calc(var(--head)*2.4);z-index:19;pointer-events:none;opacity:0;will-change:opacity;background:url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAGAAAAAwCAYAAADuFn/PAAAACXBIWXMAAAPoAAAD6AG1e1JrAAAEWklEQVR42u3X+VPOURTH8bILSRRJWlAoUVmzhih7lkKILCn7vmc3RGQbu7/V5zvzOTNnztzv8zwZP5j7vT+8/4LXnHPuzZpSUJzFstFINAqNRTloEpqCClARKkEVqAotQvVoJVqHNqFWtBsdQJ3oBOpB59FVdAvdR4/RCzSA3qIP6DP6ir6jn+gX+u17WQEgAASAABAAAkAACAABIAAEgAAQAAJAAAgAASAABIAAEAACQAAIAAEgACQeIA9NSwOwNgXAGQJcMQDP0Ss0iN6jT+gL+oZ+KASvGw7ADANQg+rQCgJsRC1oF9qPDqPj6DQ6hy6jG+gueoieoZfoDXqnpkAjCIS3WYARCmA8mmgAZqFyVImqCbAcrUFNaCvaifahg+gYOol60UV0Dd1GD9QakikYQh8VwldCeF0cwBgDMBVNJ0AZmocWosVoGWpEG1Az2o7aUDs64lhDMgX96Im6BYOchPeE+EQMr8sEYLICKEalaC5agGpRA1plDrGsoUNmCi6oY3yPq0gQonX0WkEMEcPr0gFMIEA+KkQz0Ww0B803d0DW0Ba0Q01Bp7oFfVxFEcJNNQmPeRMEYoAYb3wvFcA4AuQ6nqL6DkRraKmZghbegr2oQ60iixCtozt8GQnEU2I8J4jXpQPQfwF9iMvUGpLnaDQFq9Ut2MYnqRzkI2oSenkTLvMw3+RxvscD3c/19Mj3XADRU3S04ykqd0DWkDxH9RTIn0BWkUbo4Drq4k3o4TRcIEQ0EdeJcYsgd3wvHYA+xPlqDekp0LdgGVeR/AsEYRfXUTv/B0c5Daf4QurlXyHCuESQK0TxulQA+hDnqjUkryGZgko+SRc5EJq4jlp5E/bwddRhILoVxlmC9CWhOADXHXBNQSlfRIJQy3ugEaKbsJmfNJmGNq6ldj5VO4nRRZATROnmuvI2C5BtAPQaslMwky+iMiJUmUmQm7Car6MmA7GT90EwDnAyDhLlMGG8zgUgLyF9ByY4psCFUKleRkv4SVvOadAQm3gfWoixg5Oxm2uqjTdjL3G8LQ5A3wFZQzIF8iIq4LPUIszjYa7mStIQMhHRalqvMJoJspUorYTxPg3gugN6CnLMKppqJkFuQjlfRzIN1Woi6rmaBKORP+i1nI4NRGniK8r7MgGQKbCryCIU8XVUQogKBTGf96FGTUUdJ0NAVhBlFWtMQi6AuCmwCLKO8nmYC2MgyrmaNIZMRg2nYzFRBKaeNfhepgBjHAiyjmQaXBCymmYTo4yToUGqFMoCTspCAnlfKoB0CDlmGjSErCaLUUyQEoNSThjBESDvswDpEFJB6InIMxjTDMgMomgYwRGgRJQKwIVgpyEOYqKZDAHRKBpGcAoVUiJyAaRCcEG4MDSIC0VgBCfPICWmTAA0goawGHEg4xwwOQZIIyWqOIBMICyGBtEoGsYCjY3BSkzpAOIgUqG4YFxAcY1OUpkCDAdkOFCJ728B/nXZSe1/AUhsfwBV1ZI/m2o5FAAAAABJRU5ErkJggg==) 0 0/100% 100% no-repeat}
+.nine s{position:absolute;inset:0;opacity:0;pointer-events:none;will-change:opacity;background:var(--fade) 0 100%/8px 30% repeat-x}.nine s.none{display:none}
+.nine.up b{left:var(--pad);top:0;bottom:auto;font-size:1.625rem}.nine.up s{background:var(--side) 0 0/72% 100% no-repeat}.nine.up a:first-child s{background:var(--side) 0 0/72% 100% no-repeat,var(--hang) 0 0/8px 34% repeat-x}
+/* the slice of the hour you are in is the page itself: its layer is empty and lies lowest */
+.nine a.live i{visibility:hidden}
+/* its words go before anything moves, and come back when it stands again */
+.view.bare :is(.words,h1,h2,h3,p,.care,.tag,.dim,.reach,.mist,.shade,.low){opacity:0!important;transition:opacity .1s}
+#rain .view.bare::after{opacity:0;transition:opacity .1s}
+.view.back :is(.words,h1,h2,h3,p,.care,.tag,.dim,.reach,.mist,.shade,.low){transition:opacity .22s}
+.nine b.at{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:.28em}.nine b.down{text-decoration:underline;text-decoration-thickness:4px;text-underline-offset:.28em}
+@media (max-width:1000px) and (min-aspect-ratio:1/1){.nine b{left:8px;bottom:calc(18px + var(--bar));font-size:clamp(.8125rem,1.75vw,1.0625rem)}}
+@media (max-width:760px) and (max-aspect-ratio:1/1){.aside{position:fixed;left:var(--pad);right:var(--pad);top:calc(100svh - 44px);flex-direction:row-reverse;justify-content:flex-end;gap:0}.aside .sea{margin-right:auto}.aside .word{font-size:1rem}.top.open .aside{animation-delay:.35s}}
+@media (max-width:345px) and (max-aspect-ratio:1/1){.aside .word{font-size:.875rem}}
+@media (max-width:760px) and (max-aspect-ratio:1/1){.mark{font-size:1.1875rem;--w:calc(max(100lvh,var(--page,100vw)/.4615)*.4615);--m1:0px;--m2:calc((var(--page,100vw) - var(--w))*.5 + var(--c1)*var(--w) - var(--pad));--m3:calc(var(--m2) + (var(--c2) - var(--c1))*var(--w))}}
+@media (forced-colors:active){.mark.strips{color:LinkText;background:none}}
+/* without scripts: a plain list */
+html:not(.js) .top{position:static}html:not(.js) .top>*{color:var(--on)}html:not(.js) .menu,html:not(.js) .bag{display:none}html:not(.js) .word.plain{display:block}
+html:not(.js) .nine :is(h1,i,s){display:none}html:not(.js) .nine{position:static;height:auto;visibility:visible;contain:none;display:grid;padding:0 var(--pad) 40px}html:not(.js) .nine a{position:static;color:var(--on);padding:11px 0;font-size:1.5rem;line-height:1.2}html:not(.js) .nine b{display:none}html:not(.js) .nine a span{position:static;opacity:1}

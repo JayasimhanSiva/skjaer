@@ -1,0 +1,23 @@
+@import './shades.css';
+@import './base.css';
+@import './small.css';
+@import './top.css';
+/* one line per hour that has styles of its own */
+@import '../hours/dawn/style.css';
+@import '../hours/volume/style.css';
+@import '../hours/round/style.css';
+@import '../hours/year/style.css';
+@import '../hours/inside/style.css';
+@import '../hours/rain/style.css';
+@import '../hours/colours/style.css';
+@import '../hours/details/style.css';
+@import '../hours/night/style.css';
+
+/* going to an hour by link: both pictures cross once, together with the header and the browser */
+::view-transition-old(root),::view-transition-new(root){animation-duration:.36s;animation-timing-function:cubic-bezier(.4,0,.2,1)}
+/* a press during the short cross-fade goes to the page */
+::view-transition{pointer-events:none}
+::view-transition-group(*){animation-duration:.36s;animation-timing-function:cubic-bezier(.4,0,.1,1)}
+/* finished stills (data-motion on <html>, index.html): nothing fades or travels, whatever an hour says. So no hour asks the device by itself */
+[data-motion=less],[data-motion=less] *,[data-motion=less] ::before,[data-motion=less] ::after{animation:none!important;transition:none!important}
+[data-motion=less]::view-transition-group(*),[data-motion=less]::view-transition-old(*),[data-motion=less]::view-transition-new(*){animation:none!important}

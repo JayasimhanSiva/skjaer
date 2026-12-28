@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en" data-motion="less">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>SKJÆR Field, a speaker you leave outside</title>
+    <meta name="description" content="SKJÆR Field is a 360° speaker made to live outside, on the rocks, all year. One day by the sea, from first light to midnight.">
+    <meta name="theme-color" content="#cfcac8">
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+    <!-- data-motion: "full", the camera moves; "less", the page stands in finished stills. This attribute is the only place that says so: the styles and core/env.js read it, nobody asks the device again.
+         First the address decides (?motion=full or ?motion=less), then what was chosen here before, then the device. Without scripts nothing can move, so the file itself says "less". Changed only by core/motion.js -->
+    <script>{let m=new URLSearchParams(location.search).get('motion');const ok=/^(full|less)$/;if(!ok.test(m))try{m=localStorage.getItem('skjaer-motion')}catch{}
+    document.documentElement.dataset.motion=ok.test(m)?m:matchMedia('(prefers-reduced-motion: reduce)').matches?'less':'full'}</script>
+    <!-- trial: the graphics card is asked before the first picture (core/gl.js, core/take.js) -->
+    <script>{const c=/[?&]cards=(earlyrest|early)/.exec(location.search)?.[1];if(c&&document.documentElement.dataset.motion==='full'){const one=(n)=>{const e=document.createElement('canvas');performance.mark(`open early ${n} begins`);e.getContext('webgl2',{alpha:true,premultipliedAlpha:true,antialias:false,depth:false,stencil:false,powerPreference:'low-power'});performance.mark(`open early ${n} made`);return e};window.cards=[one(1),c==='early'?one(2):null]}}</script>
+    <!-- the box of the opening asks for its own layer only when it is filled (hours/dawn/opening.js), and the arcs are pictures (core/art.js) -->
+    <script>{const t=(/[?&]try=([^&]*)/.exec(location.search)?.[1]??'').split(','),on=(k)=>t.includes(k)||!t.includes('old')&&!t.includes('no'+k);document.documentElement.classList.toggle('boxlate',on('box'));document.documentElement.classList.toggle('curved',on('curve'))}</script>
+    <!-- hold: hours that are not open are hidden, unless the address asks for one. Whoever scrolls before the page is awake finds all of them, as a plain stack -->
+    <script>{const c=document.documentElement.classList;c.add('js');location.hash.length>1||c.add('hold');addEventListener('scroll',()=>c.contains('runs')||c.remove('hold'),{passive:true,once:true})}
+    // what is pressed before the page is awake is not lost: core/early.js does it as soon as it can
+    addEventListener('click',window.early=(e)=>{early.at=e.target.closest?.('.top button,a[data-at],.offer,.glass,.shell')},true)</script>
+    <script>{const q=location.search,d=document.documentElement.dataset;if(q.includes('corners=square'))d.square=''
+    if(q.includes('pieces=after')){let k=0;const one=()=>{d.kin=(d.kin??'')+' '+ ++k;if(k<4)requestAnimationFrame(one)};new PerformanceObserver((l,o)=>{if(l.getEntriesByName('first-contentful-paint').length){o.disconnect();requestAnimationFrame(one)}}).observe({type:'paint',buffered:true})}}</script>
+    <link rel="preload" as="font" type="font/woff2" href="/fonts/commissioner.woff2" crossorigin>
+    <link rel="preload" as="font" type="font/woff2" href="/fonts/jost.woff2" crossorigin>
+    <!--head-->
+    <link rel="stylesheet" href="/src/styles/page.css">
+  </head>
+  <body data-tone="dawn">
+    <!-- The address bar of a phone comes and goes. The layout is chosen for the low window, in which the bar is there, and again only when the width changes: every rule of the styles that asks for the
+         height or the shape of the window, and would answer otherwise without the bar, gets its answer here once. For scripts: core/env.js. shape.wide and --page: the width without the scroll bar, for everything that is placed on a picture. shape.h: the low window, shape.high: the high one -->
+    <script>{const px=(h)=>{const e=document.createElement('i');e.style.cssText=`position:fixed;visibility:hidden;height:${h}`;document.body.append(e);const v=e.offsetHeight;e.remove();return v},rules=[]
+    const walk=(l)=>{for(const r of l){if(/height|aspect/.test(r.media?.mediaText))rules.push([r.media,'mediaText',r.media.mediaText]);if(r.cssRules)walk(r.cssRules)}}
+    const shape=window.shape={n:0,h:0,high:0,w:0,is:(q,h=shape.h)=>q.split(',').some((a)=>a.split(' and ').every((c)=>{const m=c.match(/(min|max)-(width|height|aspect-ratio): ?([\d.]+)(?:px)?(?: ?\/ ?([\d.]+))?/);if(!m)return matchMedia(c).matches
+      const v=m[2]==='width'?innerWidth:m[2]==='height'?h:innerWidth/h,z=m[3]/(m[4]??1);return m[1]==='min'?v>=z:v<=z})),
+      fix(all){const r=document.documentElement,bar=innerWidth>r.clientWidth;shape.wide=bar?r.getBoundingClientRect().width:innerWidth;bar?r.style.setProperty('--page',shape.wide+'px'):r.style.removeProperty('--page')
+      if(!all&&shape.high>shape.h&&shape.w===innerWidth)return;shape.w=innerWidth;shape.h=px('100svh');shape.high=px('100lvh');shape.n++;if(!rules.length)for(const s of document.styleSheets)walk(s.cssRules)
+        for(const e of all?document.querySelectorAll('source[media]'):[])rules.push([e,'media',e.media])
+        for(const[o,k,q]of rules){const a=shape.is(q),v=shape.high>shape.h&&a!==shape.is(q,shape.high)?(a?'all':'not all'):q;if(o[k]!==v)o[k]=v}}}
+    shape.fix();addEventListener('resize',()=>shape.fix())}</script>
+    <div id="root"><!--app--></div>
+    <script type="module">requestAnimationFrame(() => setTimeout(() => import('/src/main.jsx'), 0))</script>
+  </body>
+</html>

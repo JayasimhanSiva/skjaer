@@ -1,0 +1,24 @@
+/* 00:00. The camera of the evening (colours/style.css), now in moonlight */
+#night .view::after{content:'';position:absolute;inset:0;z-index:1;pointer-events:none;background:#05070b;opacity:0;transition:opacity 1.1s var(--ease)}#night .view[data-dark=yes]::after{opacity:.42}
+/* the credits are read in front of a darker night */
+#night .view:has(.is-credits)::after{opacity:.62;transition-duration:.35s}
+.bye{position:absolute;z-index:2;left:var(--pad);width:62vw;bottom:calc(var(--sill) + clamp(18px,5.4svh,64px))}
+.bye h2{font-size:clamp(2.75rem,min(8.2vw,15svh),13rem);letter-spacing:-.035em;margin-bottom:.2em}.bye p{max-width:24rem;text-wrap:balance;color:#e3e9f1;font-size:clamp(1.0625rem,1.3vw,1.75rem)}
+.bye .btn{margin-top:24px;min-width:9.5rem}.bye p+p{margin-top:.8em}.bye.is-credits{width:min(46vw,38rem)}.bye.is-credits p{max-width:none;font-size:clamp(1.0625rem,1.12vw,1.5rem)}.bye.is-credits h2{font-size:clamp(2.25rem,3.6vw,5rem)}
+.is-credits .bye__in{animation:words .26s var(--ease)}
+.bye nav{display:flex;flex-wrap:wrap;gap:0 24px;margin-top:16px}.link{font-size:1.0625rem;padding:11px 0;background-color:transparent;border:0;cursor:pointer;color:var(--on);text-decoration:underline;text-decoration-color:color-mix(in srgb,currentColor 45%,transparent);text-underline-offset:5px;text-decoration-thickness:1px}
+.bye .fine{color:#eef3f9;margin-top:6px;font-size:1rem;max-width:none}
+@media (max-width:1100px) and (min-aspect-ratio:1/1),(max-height:700px) and (min-aspect-ratio:1/1){.bye{bottom:calc(var(--sill) + 8px)}.bye p{line-height:1.35}.bye .btn{margin-top:12px}.bye nav{margin-top:4px;gap:0 18px}.bye .fine{margin-top:0}.bye.is-credits{width:min(64vw,36rem)}.bye.is-credits h2{margin-bottom:.2em;font-size:2.25rem}}
+@media (min-width:761px) and (max-aspect-ratio:1/1){.bye,.bye.is-credits{top:calc(var(--head) + 8px);bottom:auto;width:auto;max-width:38rem}
+ /* the words in the sky, what you can do beside the speaker, on the dark rock */
+ .bye:not(.is-credits){right:var(--pad);bottom:calc(var(--sill) + 40px);max-width:none;display:flex}.bye:not(.is-credits) .bye__in{display:flex;flex-direction:column;align-items:flex-start;flex:1}.bye:not(.is-credits) .btn{margin-top:auto}.bye:not(.is-credits) :is(.btn,nav,.fine){margin-left:58%}}
+@media (max-width:760px) and (max-aspect-ratio:1/1){
+ /* the words stand in the sky, what you can do stands under the speaker */
+ .bye,.bye.is-credits{left:var(--pad);right:var(--pad);width:auto;top:var(--head);bottom:calc(var(--sill) + clamp(8px,2.2svh,20px));display:flex}.bye__in{display:flex;flex-direction:column;align-items:flex-start;flex:1}.bye h2{font-size:clamp(3rem,15.4vw,4.5rem);margin-bottom:.16em}.bye.is-credits h2{font-size:2.25rem}.is-credits p{line-height:1.38}
+ .bye .btn{margin-top:auto}.bye nav{margin-top:4px}.bye .fine{margin-top:0}
+ /* the headline stands in the sky, the small line under the horizon on the dark sea: on tall phones it moves down for that */
+ .bye:not(.is-credits) h2{margin-bottom:max(.16em,calc(var(--hz) + 4px - var(--head) - 1.02em))}
+}
+/* a low phone window: both lines end above the lid */
+@media (max-width:760px) and (max-aspect-ratio:1/1) and (min-aspect-ratio:60/100){.bye:not(.is-credits) h2{font-size:2rem;margin-bottom:.06em}.bye__in>p:first-of-type{line-height:1.25}}
+html:not(.js) #night :is(.lamp,nav){display:none}       /* both need a script */

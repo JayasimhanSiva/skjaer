@@ -1,0 +1,640 @@
+<!doctype html>
+<html lang="en" data-motion="less">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>SKJÆR Field, a speaker you leave outside</title>
+    <meta name="description" content="SKJÆR Field is a 360° speaker made to live outside, on the rocks, all year. One day by the sea, from first light to midnight.">
+    <meta name="theme-color" content="#cfcac8">
+    <link rel="icon" type="image/svg+xml" href="/skjaer/favicon.svg">
+    <!-- data-motion: "full", the camera moves; "less", the page stands in finished stills. This attribute is the only place that says so: the styles and core/env.js read it, nobody asks the device again.
+         First the address decides (?motion=full or ?motion=less), then what was chosen here before, then the device. Without scripts nothing can move, so the file itself says "less". Changed only by core/motion.js -->
+    <script>{let m=new URLSearchParams(location.search).get('motion');const ok=/^(full|less)$/;if(!ok.test(m))try{m=localStorage.getItem('skjaer-motion')}catch{}
+    document.documentElement.dataset.motion=ok.test(m)?m:matchMedia('(prefers-reduced-motion: reduce)').matches?'less':'full'}</script>
+    <!-- trial: the graphics card is asked before the first picture (core/gl.js, core/take.js) -->
+    <script>{const c=/[?&]cards=(earlyrest|early)/.exec(location.search)?.[1];if(c&&document.documentElement.dataset.motion==='full'){const one=(n)=>{const e=document.createElement('canvas');performance.mark(`open early ${n} begins`);e.getContext('webgl2',{alpha:true,premultipliedAlpha:true,antialias:false,depth:false,stencil:false,powerPreference:'low-power'});performance.mark(`open early ${n} made`);return e};window.cards=[one(1),c==='early'?one(2):null]}}</script>
+    <!-- the box of the opening asks for its own layer only when it is filled (hours/dawn/opening.js), and the arcs are pictures (core/art.js) -->
+    <script>{const t=(/[?&]try=([^&]*)/.exec(location.search)?.[1]??'').split(','),on=(k)=>t.includes(k)||!t.includes('old')&&!t.includes('no'+k);document.documentElement.classList.toggle('boxlate',on('box'));document.documentElement.classList.toggle('curved',on('curve'))}</script>
+    <!-- hold: hours that are not open are hidden, unless the address asks for one. Whoever scrolls before the page is awake finds all of them, as a plain stack -->
+    <script>{const c=document.documentElement.classList;c.add('js');location.hash.length>1||c.add('hold');addEventListener('scroll',()=>c.contains('runs')||c.remove('hold'),{passive:true,once:true})}
+    // what is pressed before the page is awake is not lost: core/early.js does it as soon as it can
+    addEventListener('click',window.early=(e)=>{early.at=e.target.closest?.('.top button,a[data-at],.offer,.glass,.shell')},true)</script>
+    <script>{const q=location.search,d=document.documentElement.dataset;if(q.includes('corners=square'))d.square=''
+    if(q.includes('pieces=after')){let k=0;const one=()=>{d.kin=(d.kin??'')+' '+ ++k;if(k<4)requestAnimationFrame(one)};new PerformanceObserver((l,o)=>{if(l.getEntriesByName('first-contentful-paint').length){o.disconnect();requestAnimationFrame(one)}}).observe({type:'paint',buffered:true})}}</script>
+    <link rel="preload" as="font" type="font/woff2" href="/skjaer/fonts/commissioner.woff2" crossorigin>
+    <link rel="preload" as="font" type="font/woff2" href="/skjaer/fonts/jost.woff2" crossorigin>
+    <link rel="preload" as="image" type="image/avif" href="/skjaer/pic/day0.l.960.51779a50.avif" imagesrcset="/skjaer/pic/day0.l.960.51779a50.avif 960w, /skjaer/pic/day0.l.1440.3104421b.avif 1440w, /skjaer/pic/day0.l.1920.e815565f.avif 1920w, /skjaer/pic/day0.l.2560.8daa6863.avif 2560w, /skjaer/pic/day0.l.2744.27559bbc.avif 2744w, /skjaer/pic/day0.l.3840.720cafdc.avif 3840w" imagesizes="(min-resolution: 1.9dppx) and (min-width: 1501px) and (max-width: 1800px) max(81vw, 139vh), max(100vw, 171vh)" media="(min-width: 760.02px), (min-aspect-ratio: 1001/1000)" fetchpriority="high">
+    <link rel="preload" as="image" type="image/avif" href="/skjaer/pic/day0.p.640.5861106c.avif" imagesrcset="/skjaer/pic/day0.p.640.5861106c.avif 640w, /skjaer/pic/day0.p.860.5861106c.avif 860w, /skjaer/pic/day0.p.1170.5861106c.avif 1170w, /skjaer/pic/day0.p.1290.f8d5e8c8.avif 1290w" imagesizes="(min-resolution: 2.5dppx) max(92vw, 42vh), max(100vw, 46vh)" media="(max-width: 760px) and (max-aspect-ratio: 1/1)" fetchpriority="high">
+    <style>:root{--l-dawn:1.15;--w-dawn:0;--l-volume:0.9;--w-volume:1.7;--l-round:1;--w-round:1.2;--l-year:2.8;--w-year:0.4;--l-inside:1.7;--w-inside:1.6;--l-rain:0.8;--w-rain:2.53;--l-colours:1.5;--w-colours:3;--l-details:1.4;--w-details:0.6;--l-night:0.9;--w-night:0.6}html[data-motion=full]{--l-dawn:1.65;--w-dawn:0;--l-volume:0.9;--w-volume:1.95;--l-round:1;--w-round:1.5;--l-year:2.8;--w-year:0.4;--l-inside:1.7;--w-inside:1.6;--l-rain:0.8;--w-rain:2.78;--l-colours:1.5;--w-colours:3.45;--l-details:1.4;--w-details:0.6;--l-night:0.9;--w-night:0.6}@media (max-width: 760px) and (max-aspect-ratio: 1/1){html[data-motion=full]{--l-dawn:1.65;--w-dawn:0;--l-volume:0.9;--w-volume:1.7;--l-round:1;--w-round:1.4;--l-year:2.8;--w-year:0.4;--l-inside:1.7;--w-inside:1.6;--l-rain:0.8;--w-rain:2.53;--l-colours:1.88;--w-colours:3.1;--l-details:1.4;--w-details:0.6;--l-night:0.9;--w-night:0.6}}</style>
+    <style>:root{--c1:0.163;--c2:0.318;--c3:0.491}@media (max-width: 760px) and (max-aspect-ratio: 1/1){:root{--c1:0.15;--c2:0.3}}</style>
+    <script>{const openLaw=(f) => {
+	const clamp = (x) => Math.min(1, Math.max(0, x)), soft = (x) => {
+		x = clamp(x);
+		return x * x * (3 - 2 * x);
+	}, all = f.cut;
+	// held at five sixths of the way
+	const hold = f.way * .833, U = .96 * f.way - hold, rest = f.phone ? 24 : Math.min(.2 * f.W, .6 * all);
+	// A finger leads the edge visibly at first (a px for each px up to y1; a phone has only 117 px of strips, there it is one for three), then the pace falls evenly to p until y2, and with p the edge closes. A wheel has one pace from the beginning
+	const k = Math.min(1, f.H / 760), [a, y1, y2] = f.phone ? [
+		1 / 3,
+		150 * k,
+		290 * k
+	] : f.touch ? [
+		1,
+		60 * k,
+		140 * k
+	] : [
+		0,
+		0,
+		0
+	], D = y2 - y1, p = (all - rest - a * y1 - a * D / 2) / (D / 2 + hold - y2);
+	const gone = (y) => y < y1 ? a * y : y < y2 ? a * y - (a - p) * (y - y1) ** 2 / (2 * D) : a * y1 + (a + p) * D / 2 + p * (y - y2);
+	return {
+		all,
+		rest,
+		hold,
+		/** px the edge has still to go when the scroll stands at y */
+		left: (y) => {
+			if (y < hold) return all - gone(Math.max(0, y));
+			const u = clamp((y - hold) / U);
+			return Math.max(0, rest - p * U * u - (rest - p * U) * u * u);
+		},
+		sun: (y) => soft(y / (.6 * f.way)),
+		/** The picture grows with every px of the hand, 0.31 % in a tenth of a window (what the eye needs when nothing else answers), and gathers speed where the camera takes over, so that Move 1 begins at the pace it had before. */
+		grow: (y) => 1 + .031 * Math.min(f.way + f.lead, Math.max(0, y)) / f.H + .0194 * clamp((y - f.way + .3 * f.H) / (.3 * f.H + f.lead)) ** 1.7,
+		/** Share of the rest that is gone after t s of a hold that will probably last `time` s: an even pace that would need a quarter longer, slower only when even that is over, and never at its end. */
+		clock: (t, time) => {
+			const T = 1.25 * time, k = .75 * T;
+			return t < k ? t / T : .75 + .2 * (1 - Math.exp(-(t - k) / (.2 * T)));
+		}
+	};
+};const openBuild=async (law, d, box) => {
+	const at = document.querySelector("#dawn .open"), scene = at.parentNode, el = (css, into) => {
+		const e = document.createElement("div");
+		e.style.cssText = `position:absolute;overflow:hidden;pointer-events:none;${css}`;
+		into.append(e);
+		return e;
+	};
+	// trial: a drawing layer of its own only from here on. Empty, it would make the first picture later
+	if (document.documentElement.classList.contains("boxlate")) at.style.willChange = "transform,opacity";
+	// the door is wider than the window: the clock may push it further than the scroll alone
+	const door = el("top:0;bottom:0;left:0;width:200%;will-change:transform,translate", at), back = el("left:0;top:0;width:50%;height:100%;overflow:visible;will-change:transform,translate", door);
+	// whole px for the box and the rest by transform: the browser rounds a box to the points of the screen, and the picture would then lie up to half a point beside the one that is drawn later
+	const photo = (set, w, css = "") => {
+		const i = new Image(), W = Math.ceil(w), H = Math.ceil(box.h);
+		i.alt = "";
+		i.sizes = d.sizes;
+		i.srcset = set;
+		i.style.cssText = `position:absolute;left:0;top:0;width:${W}px;height:${H}px;max-width:none;transform-origin:0 0;transform:translate(${box.x}px,${box.y}px) scale(${w / W},${box.h / H});${css}`;
+		back.append(i);
+		return i;
+	};
+	const still = photo(d.rest.set, d.rest.share * box.w), sun = photo(d.set, box.w, "opacity:0;will-change:opacity"), dusk = photo(d.set, box.w, "opacity:0;will-change:opacity");
+	// the wordmark in two halves that meet at the edge: left of it the inks of the strips, right of it this morning's. Every letter is printed once: two, one over the other, would have heavier rims than the one that stays
+	const mark = document.querySelector(".top .mark"), m = mark.getBoundingClientRect(), c = getComputedStyle(mark), half = (left) => {
+		const a = el(`position:fixed;top:0;bottom:0;left:${left};width:200%;z-index:13;visibility:hidden;will-change:transform,translate`, document.body);
+		a.ariaHidden = true;
+		return [a, el(`left:${left === "0" ? 0 : "100%"};top:0;width:50%;height:100%;overflow:visible;will-change:transform,translate`, a)];
+	}, [ink, inkBack] = half("0"), [old, oldBack] = half("-200%"), w = document.createElement("span"), o = document.createElement("span");
+	w.textContent = mark.textContent;
+	const lies = `position:absolute;left:${m.left}px;top:${m.top}px;margin:0;padding:${c.padding};font:${c.font};letter-spacing:${c.letterSpacing};white-space:nowrap;color:transparent;`;
+	w.style.cssText = `${lies}background:var(--ink-dawn) 0 0/100% 100% no-repeat;-webkit-background-clip:text;background-clip:text`;
+	inkBack.append(w);
+	o.textContent = mark.textContent;
+	o.className = "mark strips";
+	o.style.cssText = `${mark.style.cssText};${lies}`;
+	oldBack.append(o);
+	await Promise.all([
+		still,
+		sun,
+		dusk
+	].map((i) => i.decode()));
+	// data-opening: what moves under the hand, for whoever measures the answer (the edge, and the picture that grows)
+	door.dataset.opening = scene.dataset.opening = "";
+	// seen from the first movement on, and the word itself comes back in the same picture in which they go
+	let on = false;
+	const seen = (v) => {
+		if (v === on || !ink.isConnected) return;
+		on = v;
+		ink.style.visibility = old.style.visibility = v ? "visible" : "hidden";
+		mark.style.opacity = v ? 0 : "";
+	}, plain = () => {
+		seen(false);
+		ink.remove();
+		old.remove();
+	};
+	return {
+		scene,
+		door,
+		word: o,
+		right: m.right,
+		seen,
+		plain,
+		away: () => {
+			delete scene.dataset.opening;
+			for (const a of [
+				door,
+				back,
+				scene,
+				sun,
+				dusk
+			].flatMap((e) => e.getAnimations())) if (a.id === "open") a.cancel();
+			at.replaceChildren();
+			plain();
+		},
+		out: [door],
+		home: [back],
+		ink: [ink, old],
+		inkHome: [inkBack, oldBack],
+		suns: [sun],
+		dusks: [dusk]
+	};
+};(function openRun(openLaw, openBuild, data) {
+	const html = document.documentElement, now = () => performance.now(), phone = matchMedia("(max-width: 760px) and (max-aspect-ratio: 1/1)").matches, d = data[phone ? "p" : "l"];
+	if (html.dataset.motion !== "full" || location.hash.length > 1) return;
+	// on: a hand has moved. free: the camera may go. held: since when the scroll is held. how: 'layers' or 'canvas' (somebody waited until the strips' own drawing was there)
+	const q = window.opening = {
+		on: 0,
+		free: "",
+		held: 0,
+		sum: 0,
+		how: "",
+		gone: false,
+		law: null,
+		el: null,
+		begin: [],
+		lifted: [],
+		move: {
+			a: 0,
+			b: 0,
+			t: 0,
+			ms: 0,
+			f: null
+		},
+		time: () => 1
+	}, mark = (n) => performance.mark(`open ${n}`);
+	const touch = matchMedia("(pointer: coarse)").matches, STEP = 130, THIN = phone ? 16 : 24, PRINT = !/[?&]try=([^&]*,)?(old|noprint)(,|&|$)/.test(location.search) || /[?&]try=([^&]*,)?print/.test(location.search), OWN = /[?&]try=[^&]*printown/.test(location.search);
+	let box = null, s = null, building = null, lastHand = -1e4, lastY = 0, atY = 0, movedAt = -1e4, dir = 1, finger = null, loop = 0, dusk = 0, stood = -1e4;
+	const pic = (set) => {
+		const i = new Image();
+		i.fetchPriority = "low";
+		i.sizes = d.sizes;
+		i.srcset = set;
+		return i.decode().catch(() => {});
+	}, photos = Promise.all([pic(d.set), pic(d.rest.set)]);
+	q.fit = () => {
+		const view = document.querySelector("#dawn .view"), S = view.querySelector(".scene"), f = view.querySelector(".frame"), W = S.offsetWidth, H = view.offsetHeight, c = getComputedStyle(f), [x, y, w, h] = [
+			c.left,
+			c.top,
+			c.width,
+			c.height
+		].map(parseFloat);
+		const low = H - (parseFloat(getComputedStyle(html).getPropertyValue("--bar")) || 0);
+		box = {
+			x,
+			y,
+			w,
+			h,
+			cut: x + d.edge * w,
+			W,
+			H,
+			W0: innerWidth
+		};
+		q.way = Math.round(d.way * low);
+		q.law = openLaw({
+			W,
+			H: low,
+			cut: box.cut,
+			way: q.way,
+			lead: d.lead * low,
+			touch,
+			phone
+		});
+		if (touch) html.style.setProperty("--hold", `${q.law.hold}px`);
+	};
+	/** px by which the clock has moved the edge beyond what the scroll did */
+	q.off = (t = tick()) => {
+		const m = q.move, u = m.ms ? Math.min(1, Math.max(0, t - m.t) / m.ms) : 1;
+		return m.f ? m.a + m.f(Math.max(0, t - m.t) / 1e3) : m.a + (m.b - m.a) * u * (2 - u);
+	};
+	// the time of the picture that is being made, for all who draw: a page that was busy would otherwise stand ahead of its own layers
+	const tick = () => document.timeline?.currentTime ?? now();
+	/** Where a point of the picture stands in the window (px from its left side) after it has grown by g. The eye of the camera stays. */
+	const eyeX = () => box.x + d.eye[0] * box.w, seenAt = (x, g) => Math.max(0, eyeX() + (x - eyeX()) * g);
+	/** On whole points of the screen: there the two halves of the word meet without a seam, and the page prints the same. Far from the word whole px are enough. */
+	const whole = (x) => Math.round(x * devicePixelRatio) / devicePixelRatio, inkBy = (y) => {
+		const x = placed(y, 1);
+		return x > (s?.right ?? 0) + 8 ? Math.round(x) : whole(x);
+	};
+	/** Where the ink of the wordmark changes to this morning's (px in the window), also for the page (live.js). */
+	q.inkAt = (y = scrollY) => inkBy(y) - whole(q.law.grow(y) * q.off());
+	// the edge in the picture, which grows as a whole, and the same edge in the wordmark, which does not
+	const sides = () => [
+		[
+			s.out,
+			1,
+			0
+		],
+		[
+			s.home,
+			-1,
+			0
+		],
+		[
+			s.ink,
+			1,
+			1
+		],
+		[
+			s.inkHome,
+			-1,
+			1
+		]
+	], placed = (y, ink) => ink ? seenAt(q.law.left(y), q.law.grow(y)) : q.law.left(y);
+	/** px the edge has still to go, as it is seen */
+	q.left = (y = scrollY) => Math.max(0, q.law.left(y) - q.off());
+	/** For the checks, whoever draws: where the edges stand, in shares of the picture (e: between the other hours, dawn: where this morning begins), and how far the picture has grown. */
+	q.says = () => {
+		const L = q.law;
+		if (!L) return null;
+		const y = scrollY, x = q.left(y), v = (x - box.x) / box.w, moved = y > 0 || q.off() > 0;
+		return {
+			how: q.el && !q.gone && q.how !== "canvas" ? "layers" : live() ? "canvas" : "still",
+			e: d.at.slice(0, -1).map((a) => moved ? Math.min(a, v) : a),
+			dawn: moved ? Math.min(d.edge, v) : d.edge,
+			left: x,
+			grow: L.grow(y),
+			y
+		};
+	};
+	const run = (b, ms, f = null) => {
+		q.move = {
+			a: q.off(),
+			b,
+			t: now(),
+			ms,
+			f
+		};
+		mirror();
+	};
+	// what the clock does, given to the compositor as a whole: it goes on when the page is busy
+	const mirror = () => {
+		const m = q.move;
+		if (!s || !(m.ms || m.f)) return;
+		const t = now(), long = m.f ? 6e3 : Math.max(1, m.t + m.ms - t), n = m.f ? 120 : 20, at = (n) => Array.from({ length: n + 1 }, (_, i) => q.off(t + long * i / n)), keys = at(n), fine = at(m.f ? 480 : 160);
+		// begins at the very moment for which the page counts it, not when the browser gets to it: both draw the same edge
+		for (const [l, k, ink] of sides()) for (const e of l) {
+			const old = e.clock, z = ink ? q.law.grow(scrollY) : 1;
+			e.clock = e.animate(ink ? fine.map((v) => ({
+				translate: `${-k * whole(z * v)}px 0`,
+				easing: "steps(1)"
+			})) : { translate: keys.map((v) => `${-k * v}px 0`) }, {
+				id: "open",
+				duration: long,
+				fill: "both"
+			});
+			e.clock.startTime = t;
+			old?.cancel();
+		}
+	};
+	const sunUp = q.sunUp = (ms) => {
+		if (dusk) return;
+		dusk = now() + ms;
+		if (s) for (const e of s.dusks) e.animate({ opacity: [0, 1] }, {
+			id: "open",
+			duration: ms,
+			easing: "ease-in-out",
+			fill: "both"
+		});
+	};
+	// where the browser can, the scroll itself drives the layers, on the compositor; elsewhere a script does it in every picture
+	const paint = (y) => {
+		for (const [l, k, ink] of sides()) for (const e of l) e.style.transform = `translateX(${k * (ink ? inkBy(y) : placed(y, 0))}px)`;
+		for (const e of s.suns) e.style.opacity = q.law.sun(y);
+	};
+	const drive = () => {
+		s.scene.style.transformOrigin = `${box.x + d.eye[0] * box.w}px ${box.y + d.eye[1] * box.h}px`;
+		// written in directly, too: an animation that hangs on the scroll does nothing while the page is not yet long enough to scroll, and without a place the door would stand open
+		paint(scrollY);
+		if (!window.ScrollTimeline || /[?&]try=[^&]*byhand/.test(location.search)) {
+			q.script = true;
+			return;
+		};
+		const timeline = new ScrollTimeline({
+			source: html,
+			axis: "block"
+		}), end = q.way, N = 160, ys = Array.from({ length: N + 1 }, (_, i) => end * i / N), o = {
+			id: "open",
+			timeline,
+			fill: "both",
+			rangeStart: "0px",
+			rangeEnd: `${end}px`
+		};
+		// the word: from one whole point to the next
+		const at = [[0, inkBy(0)]], N2 = 400, steps = (a, x, b, z) => {
+			if (x === z) return;
+			if (b - a < .001) {
+				at.push([b / end, z]);
+				return;
+			};
+			const m = (a + b) / 2, y = inkBy(m);
+			steps(a, x, m, y);
+			steps(m, y, b, z);
+		};
+		for (let i = 1; i <= N2; i++) steps(end * (i - 1) / N2, inkBy(end * (i - 1) / N2), end * i / N2, inkBy(end * i / N2));
+		at.push([1, inkBy(end)]);
+		for (const [l, k, ink] of sides()) for (const e of l) e.animate(ink ? at.map(([offset, x]) => ({
+			offset,
+			transform: `translateX(${k * x}px)`,
+			easing: "steps(1)"
+		})) : { transform: ys.map((y) => `translateX(${k * placed(y, 0)}px)`) }, o);
+		for (const e of s.suns) e.animate({ opacity: ys.map(q.law.sun) }, o);
+	};
+	// The layers are made when a hand comes, or before it as soon as the photographs are there; nobody sees them until the scroll moves
+	const build = () => building ??= photos.then(async () => {
+		while (!document.querySelector("#dawn .open") || !document.querySelector(".top .mark") || !document.querySelector("#dawn .still img")?.complete) await new Promise((r) => setTimeout(r, 16));
+		if (q.gone) return;
+		q.fit();
+		const x = await openBuild(q.law, d, box);
+		if (q.gone) return x.away();
+		s = q.el = x;
+		if (OWN && q.one()) document.querySelector("#dawn .still").style.willChange = "transform";
+		drive();
+		mirror();
+		words(scrollY);
+		if (dusk) {
+			dusk = 0;
+			sunUp(300);
+		};
+		mark("built");
+	});
+	build();
+	const live = () => !!document.querySelector("#dawn .scene > canvas[data-live]");
+	/** The same picture stands under the layers now: they go within one picture, wherever the edge is and whether a hand moves or not. */
+	q.lift = () => {
+		if (q.gone) return;
+		q.gone = true;
+		for (const f of q.lifted.splice(0)) f();
+		s?.away();
+		s = q.el = null;
+		const a = q.going;
+		q.going = null;
+		if (a) {
+			a.onfinish = null;
+			a.cancel();
+		};
+		for (const e of [at_(), PRINT && print()]) if (e) e.style.transform = "";
+		if (OWN && print()) print().style.willChange = "";
+		mark("lifted");
+	};
+	const at_ = () => document.querySelector("#dawn .open"), print = () => document.querySelector("#dawn .still");
+	/** Do the layers grow as one, their box and not the scene around it? Sharper so, and nothing changes when they begin to go out. On a screen with a broken density they would be too hard: there the scene grows until then. */
+	q.one = () => !(devicePixelRatio % 1);
+	/** The drawing stands under the layers and the hand rests: from here on at the latest each of the two grows by itself, and the layers go out over it. */
+	q.fade = () => {
+		if (q.gone || q.going || !s) return;
+		q.going = at_().animate({ opacity: [1, 0] }, {
+			duration: 400,
+			easing: "linear",
+			fill: "both"
+		});
+		q.going.onfinish = () => q.lift();
+		q.follow(q.law.grow(scrollY));
+		for (const f of q.lifted.splice(0)) f();
+		mark("fades");
+	};
+	/** g: how far the picture has grown. Answers whether the layers grow by themselves (core/day.js: then the scene does not). */
+	q.follow = (g) => {
+		if (!s || q.gone || !(q.going || q.one())) return false;
+		for (const e of [at_(), PRINT && print()]) if (e) {
+			e.style.transformOrigin = s.scene.style.transformOrigin;
+			e.style.transform = g > 1.00001 ? `scale(${g.toFixed(5)})` : "";
+		};
+		return true;
+	};
+	/** For the checks: the clock stands still where it is. */
+	q.freeze = () => {
+		const v = q.off();
+		q.pin = true;
+		q.move = {
+			a: v,
+			b: v,
+			t: 0,
+			ms: 0,
+			f: null
+		};
+		if (s) for (const [l, k, ink] of sides()) for (const e of l) {
+			e.clock?.cancel();
+			e.style.translate = `${-k * (ink ? whole(q.law.grow(scrollY) * v) : v)}px 0`;
+		};
+		return v;
+	};
+	/** What is left of the strip that the edge is just closing: px on the screen, and where that strip begins. */
+	q.strip = (y = scrollY) => {
+		const x = q.left(y), g = q.law.grow(y), low = Math.max(eyeX() * (1 - 1 / g), ...d.at.map((a) => box.x + a * box.w).filter((a) => a <= x));
+		return {
+			x,
+			low,
+			wide: seenAt(x, g) - seenAt(low, g)
+		};
+	};
+	const words = (y) => {
+		html.classList.toggle("opens", y > 1);
+		s?.seen(y > 0 || q.off() > 0);
+	};
+	/** The menu prints the word for its slices: the halves go. */
+	q.plain = () => s?.plain();
+	const step = () => {
+		loop = 0;
+		const y = scrollY, t = now(), L = q.law;
+		if (!L) {
+			loop = requestAnimationFrame(step);
+			return;
+		};
+		if (t - stood < 120) dir = 0;
+		else if (Math.abs(y - lastY) > .01) dir = y > lastY ? 1 : -1;
+		lastY = y;
+		// the page moves as long as it has gone 0.4 px within the last 50 ms, however many pictures a second there are
+		if (Math.abs(y - atY) > .4) {
+			atY = y;
+			movedAt = t;
+		};
+		const moves = t - movedAt < 50;
+		words(y);
+		if (s && q.script) paint(y);
+		const m = q.move, off = q.off(t), still = !finger && !moves, idle = still && t - lastHand > 250, runs = !!m.f || m.ms > 0 && t < m.t + m.ms + 40;
+		// on the way back the clock gives back what it had added
+		if (dir < 0 && moves && (m.b > 0 || m.f) && y < L.hold - 1) {
+			q.held = 0;
+			run(0, 350);
+			sunUp(500);
+		} else if (!q.pin && !q.held && !runs && y > 0 && L.left(y) > 0) {
+			// one notch and the hand rests: the edge goes to its end by itself, and the page stands at this morning
+			if (idle && dir > 0 && y <= STEP && !(m.b > 0)) {
+				run(L.left(y), 300 + L.left(y));
+				sunUp(600);
+			} else if (still && t - lastHand > 130) {
+				const p = q.strip(y);
+				if (p.wide > .4 && p.wide < THIN) run(off + p.x - Math.max(0, p.low - .2), 150);
+			}
+		};
+		if (q.going) {
+			if (still) {
+				if (q.going.playState === "paused") q.going.play();
+			} else if (q.going.playState === "running") q.going.pause();
+		} else if (!q.pin && q.how === "layers" && !q.gone && !q.held && live()) {
+			if (y >= .6 * q.way || dusk && t > dusk + 20) {
+				if ((y > 0 || !off) && still && !runs && t - lastHand > 130) q.fade();
+			} else sunUp(400);
+		};
+		if (y > q.way + 2 * box.H) q.lift();
+		if (!idle || q.held || runs || off > 0 && y <= 0 || !q.gone && q.how === "layers" && (y > 0 || dusk && t < dusk + 8e3)) go();
+		else if (q.how === "layers" && !q.gone && !dusk) {
+			sunUp(500);
+			go();
+		}
+	};
+	const go = () => {
+		loop ||= requestAnimationFrame(step);
+	};
+	/** s382. Menu was pressed: the edge does not go to its end by itself under it, it waits where it is until a hand moves the page again. Only a strip that is nearly closed still closes. */
+	q.stand = () => {
+		if (q.held || q.gone && !live()) return;
+		stood = now();
+		dir = 0;
+		const m = q.move;
+		if (!q.pin && !m.f && m.ms && stood < m.t + m.ms) {
+			const v = q.off();
+			q.move = {
+				a: v,
+				b: v,
+				t: stood,
+				ms: 1,
+				f: null
+			};
+			mirror();
+		}
+	};
+	/** The hand wants to go further than the camera can. The picture has grown by then: its last px (out) lie outside the window, so the edge is never sent there, where nobody would see it move. */
+	q.hold = () => {
+		if (q.held || q.free) return;
+		q.held = now();
+		mark("held");
+		const L = q.law, time = Math.max(.15, q.time()), out = eyeX() * (1 - 1 / L.grow(L.hold)), more = Math.max(0, L.rest - q.off() - out);
+		run(L.rest, 0, (u) => more * L.clock(u, time));
+		sunUp(300);
+		go();
+	};
+	/** The camera may go: the rest of the edge closes in 0.2 s, and from here on the hand leads again. */
+	q.release = (why) => {
+		if (q.free) return;
+		q.free = why;
+		mark("free " + why);
+		html.classList.remove("holding");
+		if (q.held) {
+			q.heldFor = now() - q.held;
+			q.held = 0;
+			run(q.law.left(scrollY), 200);
+			go();
+		}
+	};
+	/** What a step of the wheel may still do: px, or null when nothing is held. */
+	q.room = (from, by) => {
+		if (q.free || by <= 0 || !q.law || from + by <= q.law.hold) return null;
+		q.hold();
+		return Math.max(0, q.law.hold - from);
+	};
+	const first = () => {
+		if (!q.on) {
+			q.on = now();
+			q.how = live() ? "canvas" : "layers";
+			if (q.how === "canvas") q.lift();
+			mark("hand " + q.how);
+			for (const f of q.begin) f();
+		};
+		go();
+	};
+	addEventListener("wheel", (e) => {
+		if (e.ctrlKey) return;
+		lastHand = now();
+		if (e.deltaY > 0 && scrollY < q.way) {
+			q.sum += e.deltaY * (e.deltaMode === 1 ? 33 : 1);
+			first();
+		} else go();
+	}, {
+		capture: true,
+		passive: true
+	});
+	// before the page has its own wheel the browser scrolls: there the last steps before the hold are taken here. Asked for only when it comes near, because a listener that may stop a wheel makes every step wait for the scripts
+	const stop = (e) => {
+		if (q.page || q.free || e.ctrlKey) return;
+		const r = q.room(scrollY, e.deltaY * (e.deltaMode === 1 ? 33 : 1));
+		if (r !== null) {
+			e.preventDefault();
+			if (r) scrollBy({
+				top: r,
+				behavior: "smooth"
+			});
+		}
+	};
+	let near = false;
+	addEventListener("scroll", () => {
+		const n = !q.free && !q.page && !!q.law && scrollY > q.law.hold - 700;
+		if (n !== near) {
+			near = n;
+			n ? addEventListener("wheel", stop, { passive: false }) : removeEventListener("wheel", stop);
+		};
+		words(scrollY);
+		if (!q.free && q.law && touch && scrollY >= q.law.hold - 2) q.hold();
+		if (scrollY > 0 && scrollY < q.way + H2()) first();
+	}, { passive: true });
+	const H2 = () => box?.H ?? 0;
+	// a finger scrolls by the browser alone: the page is only as long as the hold allows
+	if (touch) {
+		html.classList.add("holding");
+		addEventListener("touchstart", () => {
+			finger = 1;
+			lastHand = now();
+		}, { passive: true });
+		for (const n of ["touchend", "touchcancel"]) addEventListener(n, () => {
+			finger = null;
+			lastHand = now();
+		}, { passive: true });
+	};
+	// keys, links, the menu and the scroll bar are never held
+	addEventListener("keydown", (e) => {
+		if (/^(Arrow(Up|Down)|Page|Home|End| |Tab)/.test(e.key)) q.release("key");
+	}, true);
+	addEventListener("click", (e) => {
+		if (e.target.closest?.("a,button")) q.release("press");
+	}, true);
+	addEventListener("pointerdown", (e) => {
+		if (e.clientX >= html.clientWidth) q.release("bar");
+	}, true);
+	addEventListener("resize", () => {
+		if (!box || innerWidth === box.W0) return;
+		q.lift();
+		if (q.law) q.fit();
+	});
+	// if the page itself never comes, nobody is kept here
+	setTimeout(() => q.release("time"), 12e3);
+})(openLaw,openBuild,{"l":{"set":"/skjaer/pic/dawn.l.960.079f9bf0.avif 960w, /skjaer/pic/dawn.l.1440.079f9bf0.avif 1440w, /skjaer/pic/dawn.l.1920.079f9bf0.avif 1920w, /skjaer/pic/dawn.l.2400.079f9bf0.avif 2400w, /skjaer/pic/dawn.l.2880.079f9bf0.avif 2880w, /skjaer/pic/dawn.l.3840.079f9bf0.avif 3840w","sizes":"(min-resolution: 1.9dppx) and (min-width: 1501px) and (max-width: 1800px) max(81vw, 139vh), max(100vw, 171vh)","edge":0.491,"at":[0.163,0.318,0.491],"eye":[0.64,0.4529],"way":1.65,"lead":0.1,"rest":{"set":"/skjaer/pic/dawnrest.l.1440.e03f8dfb.avif 1440w, /skjaer/pic/dawnrest.l.1920.bc270475.avif 1920w, /skjaer/pic/dawnrest.l.2560.0b9098f8.avif 2560w, /skjaer/pic/dawnrest.l.2744.f4a8efdd.avif 2744w, /skjaer/pic/dawnrest.l.3840.0255f0b9.avif 3840w","share":0.500781}},"p":{"set":"/skjaer/pic/dawn.p.640.1833b4c4.avif 640w, /skjaer/pic/dawn.p.860.1833b4c4.avif 860w, /skjaer/pic/dawn.p.1080.1833b4c4.avif 1080w, /skjaer/pic/dawn.p.1440.1833b4c4.avif 1440w","sizes":"(min-resolution: 2.5dppx) max(92vw, 42vh), max(100vw, 46vh)","edge":0.3,"at":[0.15,0.3],"eye":[0.511,0.418],"way":1.65,"lead":0.1,"rest":{"set":"/skjaer/pic/dawnrest.p.860.d1fdeb24.avif 860w, /skjaer/pic/dawnrest.p.1080.9e22ed98.avif 1080w, /skjaer/pic/dawnrest.p.1170.5af7f462.avif 1170w, /skjaer/pic/dawnrest.p.1290.d7ea49bc.avif 1290w, /skjaer/pic/dawnrest.p.1440.ccb433f0.avif 1440w","share":0.315}}})}</script>
+    <script type="module" crossorigin src="/skjaer/assets/index-CYFjmMzC.js"></script>
+    <link rel="modulepreload" crossorigin href="/skjaer/assets/preload-helper-BX4g8YCu.js">
+    <link rel="stylesheet" crossorigin href="/skjaer/assets/index-DWHhwNzq.css">
+  </head>
+  <body data-tone="dawn">
+    <!-- The address bar of a phone comes and goes. The layout is chosen for the low window, in which the bar is there, and again only when the width changes: every rule of the styles that asks for the
+         height or the shape of the window, and would answer otherwise without the bar, gets its answer here once. For scripts: core/env.js. shape.wide and --page: the width without the scroll bar, for everything that is placed on a picture. shape.h: the low window, shape.high: the high one -->
+    <script>{const px=(h)=>{const e=document.createElement('i');e.style.cssText=`position:fixed;visibility:hidden;height:${h}`;document.body.append(e);const v=e.offsetHeight;e.remove();return v},rules=[]
+    const walk=(l)=>{for(const r of l){if(/height|aspect/.test(r.media?.mediaText))rules.push([r.media,'mediaText',r.media.mediaText]);if(r.cssRules)walk(r.cssRules)}}
+    const shape=window.shape={n:0,h:0,high:0,w:0,is:(q,h=shape.h)=>q.split(',').some((a)=>a.split(' and ').every((c)=>{const m=c.match(/(min|max)-(width|height|aspect-ratio): ?([\d.]+)(?:px)?(?: ?\/ ?([\d.]+))?/);if(!m)return matchMedia(c).matches
+      const v=m[2]==='width'?innerWidth:m[2]==='height'?h:innerWidth/h,z=m[3]/(m[4]??1);return m[1]==='min'?v>=z:v<=z})),
+      fix(all){const r=document.documentElement,bar=innerWidth>r.clientWidth;shape.wide=bar?r.getBoundingClientRect().width:innerWidth;bar?r.style.setProperty('--page',shape.wide+'px'):r.style.removeProperty('--page')
+      if(!all&&shape.high>shape.h&&shape.w===innerWidth)return;shape.w=innerWidth;shape.h=px('100svh');shape.high=px('100lvh');shape.n++;if(!rules.length)for(const s of document.styleSheets)walk(s.cssRules)
+        for(const e of all?document.querySelectorAll('source[media]'):[])rules.push([e,'media',e.media])
+        for(const[o,k,q]of rules){const a=shape.is(q),v=shape.high>shape.h&&a!==shape.is(q,shape.high)?(a?'all':'not all'):q;if(o[k]!==v)o[k]=v}}}
+    shape.fix();addEventListener('resize',()=>shape.fix())}</script>
+    <div id="root"><link rel="preload" as="image" imageSrcSet="/skjaer/pic/mini_granite.l.120.ce6886cd.avif 120w, /skjaer/pic/mini_granite.l.240.ce6886cd.avif 240w, /skjaer/pic/mini_granite.l.360.ce6886cd.avif 360w" imageSizes="110px"/><a class="skip" href="#colours">Skip to buying</a><header class="top" data-at="dawn"><a class="mark strips" data-feel=".5" href="#dawn" aria-label="SKJÆR, back to the beginning">SKJÆR</a><a class="word buy" data-feel=".5" href="#colours" data-at=".86">Buy</a><button class="word bag" data-feel=".5" type="button" aria-label="Bag, 0 items">Bag <span class="num" data-roll="bag">0</span></button><div class="aside"><button class="word moves" type="button" role="switch" aria-checked="false" aria-label="Camera moves"><span>Camera moves</span><span>On</span><span class="now">Off</span></button><button class="word sea" type="button">Stop the sea</button></div><a class="word plain" href="#hours">Menu</a><button class="word menu" data-feel=".5" type="button" aria-expanded="false" aria-controls="hours" aria-label="Menu"><span aria-hidden="true">Menu</span><span aria-hidden="true">Close</span></button></header><nav id="hours" class="nine" aria-label="The day"><h1 class="sr">The day</h1><a href="#dawn" data-id="dawn" draggable="false"><i aria-hidden="true"></i><s aria-hidden="true"></s><span>Dawn</span></a><a href="#volume" data-id="volume" draggable="false"><i aria-hidden="true"></i><s aria-hidden="true"></s><span>Volume</span></a><a href="#round" data-id="round" draggable="false"><i aria-hidden="true"></i><s aria-hidden="true"></s><span>All round</span></a><a href="#year" data-id="year" draggable="false"><i aria-hidden="true"></i><s aria-hidden="true"></s><span>The year</span></a><a href="#inside" data-id="inside" draggable="false"><i aria-hidden="true"></i><s aria-hidden="true"></s><span>Inside</span></a><a href="#rain" data-id="rain" draggable="false"><i aria-hidden="true"></i><s aria-hidden="true"></s><span>Rain</span></a><a href="#colours" data-id="colours" draggable="false"><i aria-hidden="true"></i><s aria-hidden="true"></s><span>Colours</span></a><a href="#details" data-id="details" draggable="false"><i aria-hidden="true"></i><s aria-hidden="true"></s><span>Details</span></a><a href="#night" data-id="night" draggable="false"><i aria-hidden="true"></i><s aria-hidden="true"></s><span>Night</span></a><b aria-hidden="true">Dawn</b><b aria-hidden="true">Volume</b><b aria-hidden="true">All round</b><b aria-hidden="true">The year</b><b aria-hidden="true">Inside</b><b aria-hidden="true">Rain</b><b aria-hidden="true">Colours</b><b aria-hidden="true">Details</b><b aria-hidden="true">Night</b></nav><main><section class="hour is-first" id="dawn" aria-label="Dawn" style="--len:var(--l-dawn);--way:var(--w-dawn);--next:var(--w-volume)"><div class="view" data-tone="dawn"><div class="scene cover"><i class="kin" style="--tiny-l:url(data:image/webp;base64,UklGRoYAAABXRUJQVlA4IHoAAACQAwCdASocABAAPtFWo0uoJKMhsAgBABoJZQAAXCtIIYuMNJQYAP7qhNLVfMpZOtLSfwnNcYpR1o5GNIggGovIEN1skq3+esIvdE1UCvz+kznLsAvOEnRRJGsyxmDxAFTMqHOuotnVRSMCCMYMBFHZ/4yENc3hLUIAAA==);--tiny-p:url(data:image/webp;base64,UklGRpQAAABXRUJQVlA4IIgAAABQBACdASoQACMAPsFQn0unpSKhtUgA8BgJZQCdACh2aVrKVdc5eqDpv/cAAP6cIG1xHDCZLAJ7hDO8k38aDby+sgsApUyhNA2EsWl/h/uCHkZlyhzIWToTaWWYBKGXGNPPJjwiC0X8ZhMDsq7fWGwmt9Cmpi4R/bpyqvWTg2lz2QYYJqX5AAAA)" aria-hidden="true"></i><picture class="still cover" style="--tiny-l:url(data:image/webp;base64,UklGRoYAAABXRUJQVlA4IHoAAACQAwCdASocABAAPtFWo0uoJKMhsAgBABoJZQAAXCtIIYuMNJQYAP7qhNLVfMpZOtLSfwnNcYpR1o5GNIggGovIEN1skq3+esIvdE1UCvz+kznLsAvOEnRRJGsyxmDxAFTMqHOuotnVRSMCCMYMBFHZ/4yENc3hLUIAAA==);--tiny-p:url(data:image/webp;base64,UklGRpQAAABXRUJQVlA4IIgAAABQBACdASoQACMAPsFQn0unpSKhtUgA8BgJZQCdACh2aVrKVdc5eqDpv/cAAP6cIG1xHDCZLAJ7hDO8k38aDby+sgsApUyhNA2EsWl/h/uCHkZlyhzIWToTaWWYBKGXGNPPJjwiC0X8ZhMDsq7fWGwmt9Cmpi4R/bpyqvWTg2lz2QYYJqX5AAAA)"><source media="(max-width: 760px) and (max-aspect-ratio: 1/1)" srcSet="/skjaer/pic/day0.p.640.5861106c.avif 640w, /skjaer/pic/day0.p.860.5861106c.avif 860w, /skjaer/pic/day0.p.1170.5861106c.avif 1170w, /skjaer/pic/day0.p.1290.f8d5e8c8.avif 1290w" sizes="(min-resolution: 2.5dppx) max(92vw, 42vh), max(100vw, 46vh)"/><img src="/skjaer/pic/day0.l.960.51779a50.avif" srcSet="/skjaer/pic/day0.l.960.51779a50.avif 960w, /skjaer/pic/day0.l.1440.3104421b.avif 1440w, /skjaer/pic/day0.l.1920.e815565f.avif 1920w, /skjaer/pic/day0.l.2560.8daa6863.avif 2560w, /skjaer/pic/day0.l.2744.27559bbc.avif 2744w, /skjaer/pic/day0.l.3840.720cafdc.avif 3840w" sizes="(min-resolution: 1.9dppx) and (min-width: 1501px) and (max-width: 1800px) max(81vw, 139vh), max(100vw, 171vh)" width="3840" height="2240" fetchPriority="high" decoding="async" alt="One rock by the sea at midday, in the evening, at night and at dawn, side by side in one picture. A dark grey speaker stands on it in the first warm sun, its left edge still in the night."/></picture><canvas class="cover" aria-hidden="true"></canvas><div class="open" aria-hidden="true"></div><div class="frame" aria-hidden="true"></div></div><i class="kin kin--plain" aria-hidden="true"></i><b class="kin kin--group" style="--tiny-l:url(data:image/webp;base64,UklGRoYAAABXRUJQVlA4IHoAAACQAwCdASocABAAPtFWo0uoJKMhsAgBABoJZQAAXCtIIYuMNJQYAP7qhNLVfMpZOtLSfwnNcYpR1o5GNIggGovIEN1skq3+esIvdE1UCvz+kznLsAvOEnRRJGsyxmDxAFTMqHOuotnVRSMCCMYMBFHZ/4yENc3hLUIAAA==);--tiny-p:url(data:image/webp;base64,UklGRpQAAABXRUJQVlA4IIgAAABQBACdASoQACMAPsFQn0unpSKhtUgA8BgJZQCdACh2aVrKVdc5eqDpv/cAAP6cIG1xHDCZLAJ7hDO8k38aDby+sgsApUyhNA2EsWl/h/uCHkZlyhzIWToTaWWYBKGXGNPPJjwiC0X8ZhMDsq7fWGwmt9Cmpi4R/bpyqvWTg2lz2QYYJqX5AAAA)" aria-hidden="true"><i></i><i></i></b><i class="kin kin--leaf" style="--tiny-l:url(data:image/webp;base64,UklGRoYAAABXRUJQVlA4IHoAAACQAwCdASocABAAPtFWo0uoJKMhsAgBABoJZQAAXCtIIYuMNJQYAP7qhNLVfMpZOtLSfwnNcYpR1o5GNIggGovIEN1skq3+esIvdE1UCvz+kznLsAvOEnRRJGsyxmDxAFTMqHOuotnVRSMCCMYMBFHZ/4yENc3hLUIAAA==);--tiny-p:url(data:image/webp;base64,UklGRpQAAABXRUJQVlA4IIgAAABQBACdASoQACMAPsFQn0unpSKhtUgA8BgJZQCdACh2aVrKVdc5eqDpv/cAAP6cIG1xHDCZLAJ7hDO8k38aDby+sgsApUyhNA2EsWl/h/uCHkZlyhzIWToTaWWYBKGXGNPPJjwiC0X8ZhMDsq7fWGwmt9Cmpi4R/bpyqvWTg2lz2QYYJqX5AAAA)" aria-hidden="true"></i><div class="shade words" aria-hidden="true"></div><h1 class="big words">Leave it <span>outside.</span></h1><div class="say words"><p>SKJÆR Field is a 360° speaker made to live on the rocks, all year.</p><div class="buyline"><span class="abreast"><a class="btn" data-feel=".4" href="#colours" data-at=".86">Buy</a><button class="text offer" type="button"><span>Play the camera moves</span></button></span><span class="num">EUR 690, sample price</span></div></div></div></section><section class="hour" id="volume" aria-label="Volume" style="--len:var(--l-volume);--way:var(--w-volume);--next:var(--w-round)"><div class="view shut" data-tone="morning"><div class="lens cover"><div class="obj"><div class="up"><picture class="still base" style="--tiny-l:url(data:image/webp;base64,UklGRn4AAABXRUJQVlA4IHIAAABQBACdASocABAAPtFUo0uoJKMhsAgBABoJZQCw7GYXJMYPtgffnHdKe70AAP7ZbTcbQZsC5kvoI3Z1uOQQhICcTEr20gL+DF40qhC0LdcesGRBYJrSqF64E5TuzLG4cz1AdkOvGdJM2EzNmnga5VH0hgA=);--tiny-p:url(data:image/webp;base64,UklGRl4AAABXRUJQVlA4IFIAAADwAwCdASoQACMAPsFMn0unpCKhtUgA8BgJZwCdACyqy4yDxR/ZIN5AAP7o0lLwQlAb3C0NsCbyFowCB5miIOIrLabkWXZyG1rBJmokjB8MQAAA)"><source media="(max-width: 760px) and (max-aspect-ratio: 1/1)" srcSet="/skjaer/pic/crown.p.720.b3897808.avif 720w, /skjaer/pic/crown.p.1080.b3897808.avif 1080w, /skjaer/pic/crown.p.1440.b3897808.avif 1440w" sizes="(min-resolution: 2.5dppx) max(54vw, 25vh), (min-resolution: 1.7dppx) max(82vw, 38vh), max(102vw, 47vh)"/><img src="/skjaer/pic/crown.l.1440.72e9d7b7.avif" srcSet="/skjaer/pic/crown.l.1440.72e9d7b7.avif 1440w, /skjaer/pic/crown.l.1920.72e9d7b7.avif 1920w, /skjaer/pic/crown.l.2880.72e9d7b7.avif 2880w, /skjaer/pic/crown.l.3600.72e9d7b7.avif 3600w" sizes="(min-resolution: 1.9dppx) and (min-width: 1501px) and (max-width: 1800px) max(104vw, 178vh), max(128vw, 219vh)" width="3600" height="2100" alt="The top of the speaker from above: a frosted glass disc inside a knurled aluminium crown, with a film of water on the glass." loading="lazy" decoding="async" data-pic="crown"/></picture><canvas class="knurl" aria-hidden="true"></canvas><canvas class="water" aria-hidden="true"></canvas></div><button class="glass" type="button" aria-label="Pause"></button><button class="turn" type="button" role="slider" aria-label="Volume" aria-valuemin="0" aria-valuemax="100" aria-valuenow="40" aria-valuetext="40 of 100"></button><svg class="level" viewBox="0 0 3600 2100" aria-hidden="true"><path class="bed" fill="none" stroke="#fff" stroke-opacity=".2" stroke-width="5"></path><path class="now" fill="none" stroke="#fff3e2" stroke-width="9"></path><path class="focus" fill="none" stroke="#fff" stroke-width="7"></path></svg><canvas class="rim words" width="0" height="0" aria-hidden="true"></canvas><span class="led" aria-hidden="true"></span></div></div><div class="shade words" aria-hidden="true"></div><div class="read words"><h2 data-feel=".6"><span class="loud">Turn it up.</span></h2><span class="vol num" data-feel=".8" aria-hidden="true">4<span class="unit">0</span></span><p data-feel=".5">Turn the crown. Tap the glass to play or pause.<span class="tale"> An illustration.</span></p></div></div></section><section class="hour" id="round" aria-label="All round" style="--len:var(--l-round);--way:var(--w-round);--next:var(--w-year)"><div class="view shut" data-tone="midday"><div class="ground"><picture class="plate" style="--tiny-l:url(data:image/webp;base64,UklGRk4AAABXRUJQVlA4IEIAAAAQAwCdASoYABAALplotFoiqCgoCACYSzgAAlO+mbUdCAAAzVxadIWRksjHjRu7iMikVtdvHWltJB/stjPDTCoAAAA=);--tiny-p:url(data:image/webp;base64,UklGRm4AAABXRUJQVlA4IGIAAACQAwCdASoQACIAPtFeqE6oJSOiKqgBABoJaQAAmOIRgq35RryQAMwcBjvvHmGrRNDMU7t6LqY1wCF+ybqfJdSJvMtqFYLxzU1YeTKK3ekLp6/hD4xBnwXD4HHVgKbmAAAAAA==);--lx:-440;--ly:-230;--lw:710;--lh:480;--px:-170;--py:-450;--pw:340;--ph:730"><source media="(max-width: 760px) and (max-aspect-ratio: 1/1)" srcSet="/skjaer/pic/round.p.600.5a2daddb.avif 600w, /skjaer/pic/round.p.816.5a2daddb.avif 816w, /skjaer/pic/round.p.1088.5a2daddb.avif 1088w" sizes="(min-resolution: 2.5dppx) calc(max(340px, 129vw, 52vh) * .43), (min-resolution: 1.7dppx) calc(max(340px, 129vw, 52vh) * .64), calc(max(340px, 129vw, 52vh) * .8)"/><img src="/skjaer/pic/round.l.1200.2c969161.avif" srcSet="/skjaer/pic/round.l.1200.2c969161.avif 1200w, /skjaer/pic/round.l.2270.2c969161.avif 2270w, /skjaer/pic/round.l.2840.2c969161.avif 2840w" sizes="calc(max(1243px, 111vw, 151vh) * 1.3)" alt="The speaker from straight above in soft light, on rock with lichen." width="2840" height="1920" loading="lazy" decoding="async"/></picture></div><div class="dusky" aria-hidden="true"></div><canvas class="cover" aria-hidden="true"></canvas><div class="every words"><h2 data-feel=".5"><span>It plays </span><span>to every </span><span>side.</span></h2><p>Salt on the rock gathers in rings around the speaker. An illustration.</p></div><div class="faces words" aria-hidden="true"><svg viewBox="-70 -70 140 140"><path d="M-37.3-49.5A62 62 0 0 0-37.3 49.5"></path></svg><span>Front</span></div><button class="dial words" type="button" role="slider" aria-label="Volume" aria-valuemin="0" aria-valuemax="100" aria-valuenow="40" aria-valuetext="40 of 100"><svg viewBox="-54 -54 108 108" aria-hidden="true"><circle class="bed" r="45" pathLength="100"></circle><circle class="arc" r="45" pathLength="100"></circle></svg><span class="num">40</span></button><fieldset class="kind compare words"><legend class="sr">Show the salt around</legend><label data-feel=".6"><input type="radio" name="kind" checked="" value="field"/><svg viewBox="-16 -16 32 32" aria-hidden="true"><circle class="dot" r="3.6"></circle><circle r="8"></circle><circle r="12"></circle><circle r="15.2"></circle></svg>SKJÆR Field</label><label data-feel=".6"><input type="radio" name="kind" value="most"/><svg viewBox="-16 -16 32 32" aria-hidden="true"><circle class="dot" r="3.6"></circle><path d="M0 -8A8 8 0 0 0 0 8"></path><path d="M0 -12A12 12 0 0 0 0 12"></path><path d="M0 -15.2A15.2 15.2 0 0 0 0 15.2"></path></svg>A speaker that faces one way</label></fieldset></div></section><section class="hour" id="year" aria-label="The year" style="--len:var(--l-year);--way:var(--w-year);--next:var(--w-inside)"><div class="view shut" data-tone="midday"><picture class="plate" style="--tiny-l:url(data:image/webp;base64,UklGRmQAAABXRUJQVlA4IFgAAAAQBACdASoYABAAPtFUo0uoJKMhsAgBABoJZQCw7CHfY32GvWCkS6nggAD+UdRfDTyfuiRDOmMu6TuFgES7DTJyFmb8S+/FeYAWggs1Qs4H6wzpSYfEAAAA);--tiny-p:url(data:image/webp;base64,UklGRnAAAABXRUJQVlA4IGQAAABQBACdASoQACIAPsFMn0unpCKhtUgA8BgJZwDLLCzc+M9YVT10ePNnhIAAAP6SzbQiA8C4UMh1zvGwprhDg2XivmKV3bvvv1yHPae0kv6OAXL/2QLYN/DmH0Tug4HFCA6qYAAA);--lx:-440;--ly:-230;--lw:710;--lh:480;--px:-170;--py:-450;--pw:340;--ph:730"><source media="(max-width: 760px) and (max-aspect-ratio: 1/1)" srcSet="/skjaer/pic/year_still.p.360.0bf1daab.avif 360w, /skjaer/pic/year_still.p.816.0bf1daab.avif 816w" sizes="100px"/><img src="/skjaer/pic/year_still.l.900.41d3eb96.avif" srcSet="/skjaer/pic/year_still.l.900.41d3eb96.avif 900w, /skjaer/pic/year_still.l.1600.41d3eb96.avif 1600w" sizes="100px" alt="The speaker from straight above in the midday sun. Its shadow falls to one side on the rock." width="2840" height="1920" loading="lazy" decoding="async"/></picture><canvas class="cover" aria-hidden="true"></canvas><div class="every words"><h2 data-feel=".5"><span>It stays out all year.</span><span class="june" aria-hidden="true">June again.</span></h2></div><p class="words noon"><span class="noon__len"><span class="noon__n">15</span> <span class="noon__u">cm</span></span> <span class="noon__of"><span>of shadow </span><span>at noon on </span><span class="noon__day">21 June</span></span></p><p class="words tall" aria-hidden="true"><span>Longer <i>than you</i> <i>are tall.</i></span></p><div class="words months"><ol aria-hidden="true"><li data-m="June" data-s="Jun" class="is-now"><span><span>Jun</span><span>e</span></span></li><li data-m="July" data-s="Jul"><span><span>Jul</span><span>y</span></span></li><li data-m="August" data-s="Aug"><span><span>Aug</span><span>ust</span></span></li><li data-m="September" data-s="Sep"><span><span>Sep</span><span>tember</span></span></li><li data-m="October" data-s="Oct"><span><span>Oct</span><span>ober</span></span></li><li data-m="November" data-s="Nov"><span><span>Nov</span><span>ember</span></span></li><li data-m="December" data-s="Dec"><span><span>Dec</span><span>ember</span></span></li></ol><input type="range" min="6" max="18" step="0.01" aria-label="Month, always at noon" aria-valuetext="21 June, noon shadow 15 centimetres" value="6"/></div></div></section><section class="hour" id="inside" aria-label="Inside" style="--len:var(--l-inside);--way:var(--w-inside);--next:var(--w-rain);--ar-l:1.7143;--ar-p:0.8228;--x-l:0.47;--y-l:0.22;--w-l:0.28;--h-l:0.56;--x-p:0.2292;--y-p:0.22;--w-p:0.5833;--h-p:0.56"><div class="view shut" data-tone="midday"><div class="scene"><picture class="still cover" style="--tiny-l:url(data:image/webp;base64,UklGRm4AAABXRUJQVlA4IGIAAADQAwCdASocABAAPtFYpEuoJSOhsAgBABoJZwCdACHN7JHyh3/1y0AA/sXchurAA23M6tuqVitt0x/AiQZU+bj45heuR+AeF7RbL3VUBA9+Sj+rKEF8HZN/Meq52wFPoeAAAA==);--tiny-p:url(data:image/webp;base64,UklGRmAAAABXRUJQVlA4IFQAAADQAwCdASoQABMAPtFUo0uoJKMhsAgBABoJZwDCgCHTw3mPyjlZJIAA/tRm+3VDP6YfWpSI/piwb7ZTZxZQv9fhCoHV5JMJ5rgmAz+IYILZ0VW+AAA=)"><source media="(max-width: 760px) and (max-aspect-ratio: 1/1)" srcSet="/skjaer/pic/inside.p.640.20a0b1f0.avif 640w, /skjaer/pic/inside.p.860.20a0b1f0.avif 860w, /skjaer/pic/inside.p.1080.20a0b1f0.avif 1080w, /skjaer/pic/inside.p.1440.20a0b1f0.avif 1440w" sizes="(min-resolution: 2.5dppx) max(52vw, 42vh), (min-resolution: 1.7dppx) max(78vw, 65vh), max(97vw, 80vh)"/><img src="/skjaer/pic/inside.l.960.6d0376ad.avif" srcSet="/skjaer/pic/inside.l.960.6d0376ad.avif 960w, /skjaer/pic/inside.l.1440.6d0376ad.avif 1440w, /skjaer/pic/inside.l.1920.6d0376ad.avif 1920w, /skjaer/pic/inside.l.2400.6d0376ad.avif 2400w, /skjaer/pic/inside.l.2880.6d0376ad.avif 2880w, /skjaer/pic/inside.l.3840.812d9bb2.avif 3840w" sizes="(min-resolution: 1.9dppx) and (min-width: 1501px) and (max-width: 1800px) max(105vw, 181vh), max(130vw, 223vh)" width="3840" height="2240" alt="The speaker on the rock in the afternoon." loading="lazy" decoding="async" data-pic="inside"/></picture></div><canvas class="cover" aria-hidden="true"></canvas><div class="scene" aria-hidden="true"><div class="frame"><div class="spot"><picture><source media="(max-width: 760px) and (max-aspect-ratio: 1/1)" srcSet="/skjaer/pic/inside_whole.l.560.3b22a65b.webp 560w, /skjaer/pic/inside_whole.l.800.3b22a65b.webp 800w, /skjaer/pic/inside_whole.l.1100.3b22a65b.webp 1100w, /skjaer/pic/inside_whole.l.1512.3b22a65b.webp 1512w" sizes="(min-resolution: 2.5dppx) max(38vw, 31vh), (min-resolution: 1.7dppx) max(57vw, 47vh), max(71vw, 58vh)"/><img src="/skjaer/pic/inside_whole.l.560.3b22a65b.webp" srcSet="/skjaer/pic/inside_whole.l.560.3b22a65b.webp 560w, /skjaer/pic/inside_whole.l.800.3b22a65b.webp 800w, /skjaer/pic/inside_whole.l.1100.3b22a65b.webp 1100w, /skjaer/pic/inside_whole.l.1512.3b22a65b.webp 1512w" sizes="(min-resolution: 1.9dppx) and (min-width: 1501px) and (max-width: 1800px) max(42vw, 72vh), max(52vw, 89vh)" alt="" loading="lazy" decoding="async"/></picture><div class="gone"><div><picture><source media="(max-width: 760px) and (max-aspect-ratio: 1/1)" srcSet="/skjaer/pic/inside_cut.l.560.70708e3f.webp 560w, /skjaer/pic/inside_cut.l.800.70708e3f.webp 800w, /skjaer/pic/inside_cut.l.1100.70708e3f.webp 1100w, /skjaer/pic/inside_cut.l.1512.70708e3f.webp 1512w" sizes="(min-resolution: 2.5dppx) max(38vw, 31vh), (min-resolution: 1.7dppx) max(57vw, 47vh), max(71vw, 58vh)"/><img src="/skjaer/pic/inside_cut.l.560.70708e3f.webp" srcSet="/skjaer/pic/inside_cut.l.560.70708e3f.webp 560w, /skjaer/pic/inside_cut.l.800.70708e3f.webp 800w, /skjaer/pic/inside_cut.l.1100.70708e3f.webp 1100w, /skjaer/pic/inside_cut.l.1512.70708e3f.webp 1512w" sizes="(min-resolution: 1.9dppx) and (min-width: 1501px) and (max-width: 1800px) max(42vw, 72vh), max(52vw, 89vh)" alt="" loading="lazy" decoding="async"/></picture></div></div></div></div></div><div class="mist"></div><h2 class="words half">Cut in half, <span>for once.</span></h2><ul class="words inner"><li class="r"><i class="ln"></i><i class="ln in"></i><b></b><div><h3>Shell and wool</h3><p>One piece of aluminium, wool behind its 4,000 holes.</p></div></li><li class="l"><i class="ln"></i><i class="ln in"></i><b></b><div><h3>Cone</h3><p>Turns the sound out to all sides.</p></div></li><li class="l"><i class="ln"></i><i class="ln in"></i><b></b><div><h3>Driver</h3><p>One full-range driver, facing up.</p></div></li><li class="l"><i class="ln"></i><i class="ln in"></i><b></b><div><h3>Radiators</h3><p>One on each side, for the low notes.</p></div></li><li class="l"><i class="ln"></i><i class="ln in"></i><b></b><div><h3>Mainboard</h3><p>Behind gaskets, away from the water.</p></div></li><li class="l"><i class="ln"></i><i class="ln in"></i><b></b><div><h3>Battery</h3><p>Designed for 20 hours at half volume. It sits low.</p></div></li></ul><div class="reach" aria-hidden="true"><i class="ln v"></i><i class="ln h"></i><i class="ln in h"></i><b></b></div><div class="words blade"><input type="range" min="0" max="100" step="5" aria-label="Cut the speaker open" aria-valuetext="open" value="100"/><i></i><span aria-hidden="true"><svg viewBox="0 0 44 16" width="44" height="16"><path d="M10 3 5 8l5 5M34 3l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.5"></path></svg></span></div><div class="grab"></div></div></section><section class="hour" id="rain" aria-label="Rain" style="--len:var(--l-rain);--way:var(--w-rain);--next:var(--w-colours)"><div class="view shut" data-tone="rain"><div class="scene cover"><picture class="still cover" style="--tiny-l:url(data:image/webp;base64,UklGRooAAABXRUJQVlA4IH4AAADQAwCdASocABAAPtFUo0uoJKMhsAgBABoJaQAHB9k2+saz5VYhKAAA+4NrMBB6otsUCme5Z55QCyqiqhWs5XSn1oENA8DKGkm4wVR9SLuHCDvOXAnMbIlvHFPoBOcahqzZdYUqFbmLpf8NrVDL/19E4aAFUy41KI/oKDAQAAA=);--tiny-p:url(data:image/webp;base64,UklGRg4CAABXRUJQVlA4IAICAADQCQCdASocAD0APtFco00oJSMiLBVcyQAaCWkAzF+p2xk0EKLnKTgJVd3Q/wAxJs2LuBKKi0KK7ij4UZAuyO/bcd7aP44rdw/UTFOasye8gyrGGgF8iyAA/eWR7FLWIOvV1Ze+UU4BDBpMd2ezsruyu+V1YswrD7QxWyt9e0KSaaTybn/j+VUrH9BQEfasY9waACOoo4zKkBwBnNCblkeGlD7Jq9iCx6dy2ItTLSSkpEBtK0rZGp9isc9Rj5qrRohl1pYUB6ErUYR/0o1Q71ZKbyO038pThKIvtCiuK9UxSN4FHNccOaW5DBez4IXFB5x5pb0yYgIoH1reoTpUwEIQ3NugEFDyU2qc0u5hTh0iV7aIKnisfmNsLAhp1QcNoLcGrGVUdNdCe2BPp7h/NWLi88fWmC2ky1Pv1m8viU1QLNmXtGkJtppVzEWhZX5MkRBKXVYp1+yF8ndNxXP9cEPRsBF7sBQSRC4pO3ke9LkAj48HYCPE+fAcg0XJh8IM98x0Boab17nKZqOVfS5w6GCXdMctj8BL4gpxTA/66RoHpB6y7U14UkhzS00Z98OQD+NuzaOJsaT/kUXeDFVSVOPi9f1Cd5SHz/USWLQA58uKVAAf4RVMVrEU37SAN8dN2LzTSiy8e66UExHvKkrEQk/H5GPHc108yfEgkKK8jGwRQAAA)"><source media="(max-width: 760px) and (max-aspect-ratio: 1/1)" srcSet="/skjaer/pic/rain_wet.p.780.20bf51b7.avif 780w, /skjaer/pic/rain_wet.p.1170.20bf51b7.avif 1170w, /skjaer/pic/rain_wet.p.1440.20bf51b7.avif 1440w" sizes="(min-resolution: 2.5dppx) max(46vw, 21vh), (min-resolution: 1.7dppx) max(70vw, 32vh), max(87vw, 40vh)"/><img src="/skjaer/pic/rain_wet.l.1440.7ff85f70.avif" srcSet="/skjaer/pic/rain_wet.l.1440.7ff85f70.avif 1440w, /skjaer/pic/rain_wet.l.1920.7ff85f70.avif 1920w, /skjaer/pic/rain_wet.l.2400.7ff85f70.avif 2400w, /skjaer/pic/rain_wet.l.2880.7ff85f70.avif 2880w, /skjaer/pic/rain_wet.l.3840.7ff85f70.avif 3840w" sizes="(min-resolution: 1.9dppx) and (min-width: 1501px) and (max-width: 1800px) max(81vw, 139vh), max(100vw, 171vh)" width="3840" height="2240" alt="The perforated aluminium shell very close, covered in round drops of rain." loading="lazy" decoding="async" data-pic="rain_wet"/></picture><canvas class="cover" aria-hidden="true"></canvas></div><div class="shade words" aria-hidden="true"></div><button class="shell still-l still-p" type="button" aria-label="Send a beat through the shell"></button><div class="pour words"><h2 class="big">Let it rain.</h2><p class="still-l still-p"><span>This is what bass looks like.</span> <span>Press the shell.</span></p></div></div></section><section class="hour" id="colours" aria-label="Colours" style="--len:var(--l-colours);--way:var(--w-colours);--next:var(--w-details)"><div class="view shut" data-tone="evening"><div class="scene cover"><div class="cam cover"><picture class="still cover" style="--tiny-l:url(data:image/webp;base64,UklGRpoAAABXRUJQVlA4II4AAADwAwCdASocABAAPtFYpEuoJSOhsAgBABoJZQAAVGQSFy9I4tIvq5igAP7npvobt+hdzYLdQfAgyiVVuKHlv7dYhCiEWdeRNDHhdUQK7TzHu5/R3edueywXfvTQ0DgxgFqMnyrANrhi37Ylrmeu0Mv1W67S+H0geF5WZt17xr0thDw0Xfbm8g9MwISVAAAA);--tiny-p:url(data:image/webp;base64,UklGRpIAAABXRUJQVlA4IIYAAAAQBACdASoQABcAPtFapEwoJSOiMAgBABoJQBdkCYkrU4YCEA4yeO107AD+/b3uMki8NcL0Ts2JhwBpU8zqXpzskG3pLsFFS+UahzT79t+8InKpZNT40HpN5nrzwDLFp7ZlvcMGBkGsfMKSkfARIWvpXz5LMUnWLrp0SSMI1hInHQ07HgAAAA==)"><source media="(max-width: 760px) and (max-aspect-ratio: 1/1)" srcSet="/skjaer/pic/metal_granite.p.780.a68231b0.avif 780w, /skjaer/pic/metal_granite.p.1170.a68231b0.avif 1170w, /skjaer/pic/metal_granite.p.1560.a68231b0.avif 1560w" sizes="(min-resolution: 2.5dppx) max(58vw, 40vh), (min-resolution: 1.7dppx) max(88vw, 61vh), max(109vw, 76vh)"/><img src="/skjaer/pic/metal_granite.l.960.83bef019.avif" srcSet="/skjaer/pic/metal_granite.l.960.83bef019.avif 960w, /skjaer/pic/metal_granite.l.1440.83bef019.avif 1440w, /skjaer/pic/metal_granite.l.1920.83bef019.avif 1920w, /skjaer/pic/metal_granite.l.2400.83bef019.avif 2400w, /skjaer/pic/metal_granite.l.2880.83bef019.avif 2880w, /skjaer/pic/metal_granite.l.3840.83bef019.avif 3840w" sizes="(min-resolution: 1.9dppx) and (min-width: 1501px) and (max-width: 1800px) max(178vw, 305vh), max(220vw, 377vh)" width="3840" height="2240" alt="The speaker on the rock in low evening sun, its shadow falling towards you." loading="lazy" decoding="async" data-pic="metal_granite"/></picture></div><canvas class="cover" aria-hidden="true"></canvas></div><div class="words"><div class="near-by off"><fieldset class="big"><legend class="sr">Finish, each in its own light</legend><label data-feel=".5" data-fin="granite"><input type="radio" name="near" checked="" value="granite"/><i aria-hidden="true"><img src="/skjaer/pic/dot_granite.l.144.10099979.webp" width="144" height="144" alt="" loading="lazy"/></i><b><span class="thin">Granite</span><span class="bold" aria-hidden="true">Granite</span></b><small class="ask on" aria-hidden="true">EUR 690<!-- -->, <span>sample price</span></small><small aria-hidden="true">Kept for <span>your order</span></small></label><label data-feel=".5" data-fin="lichen"><input type="radio" name="near" value="lichen"/><i aria-hidden="true"><img src="/skjaer/pic/dot_lichen.l.144.73f01aad.webp" width="144" height="144" alt="" loading="lazy"/></i><b><span class="thin">Lichen</span><span class="bold" aria-hidden="true">Lichen</span></b><small class="ask" aria-hidden="true">EUR 690<!-- -->, <span>sample price</span></small><small aria-hidden="true">Kept for <span>your order</span></small></label><label data-feel=".5" data-fin="salt"><input type="radio" name="near" value="salt"/><i aria-hidden="true"><img src="/skjaer/pic/dot_salt.l.144.d074458c.webp" width="144" height="144" alt="" loading="lazy"/></i><b><span class="thin">Salt</span><span class="bold" aria-hidden="true">Salt</span></b><small class="ask" aria-hidden="true">EUR 690<!-- -->, <span>sample price</span></small><small aria-hidden="true">Kept for <span>your order</span></small></label><label data-feel=".5" data-fin="kelp"><input type="radio" name="near" value="kelp"/><i aria-hidden="true"><img src="/skjaer/pic/dot_kelp.l.144.3f62b1e2.webp" width="144" height="144" alt="" loading="lazy"/></i><b><span class="thin">Kelp</span><span class="bold" aria-hidden="true">Kelp</span></b><small class="ask" aria-hidden="true">EUR 690<!-- -->, <span>sample price</span></small><small aria-hidden="true">Kept for <span>your order</span></small></label></fieldset><p><span class="price">EUR 690<!-- -->, sample price. </span><span class="kept" aria-hidden="true"></span></p></div></div><div class="shade words" aria-hidden="true"></div><div class="words evening off"><h2 class="sr">Buy SKJÆR Field</h2><fieldset class="fin big name"><legend class="sr">Finish</legend><label data-feel=".7" data-fin="granite"><input type="radio" name="finish" checked="" value="granite"/><span class="thin">Granite</span><span class="bold" aria-hidden="true">Granite</span></label><label data-feel=".7" data-fin="lichen"><input type="radio" name="finish" value="lichen"/><span class="thin">Lichen</span><span class="bold" aria-hidden="true">Lichen</span></label><label data-feel=".7" data-fin="salt"><input type="radio" name="finish" value="salt"/><span class="thin">Salt</span><span class="bold" aria-hidden="true">Salt</span></label><label data-feel=".7" data-fin="kelp"><input type="radio" name="finish" value="kelp"/><span class="thin">Kelp</span><span class="bold" aria-hidden="true">Kelp</span></label></fieldset><div class="order"><div class="what"><img class="mini" src="/skjaer/pic/mini_granite.l.120.ce6886cd.avif" srcSet="/skjaer/pic/mini_granite.l.120.ce6886cd.avif 120w, /skjaer/pic/mini_granite.l.240.ce6886cd.avif 240w, /skjaer/pic/mini_granite.l.360.ce6886cd.avif 360w" sizes="110px" width="900" height="1200" alt="SKJÆR Field in Granite, dark grey."/><p class="line" data-feel=".5">One Field<!-- --> in <!-- -->Granite<!-- -->. <span class="num"><span class="rolling">EUR 690</span></span>. <span class="due">Arrives <!-- -->in two working days<!-- -->.</span></p></div><div class="act"><div class="qty" role="group" aria-label="Quantity"><button type="button" aria-label="One fewer" disabled="">−</button><output class="num"><span class="rolling">1</span></output><button type="button" aria-label="One more">+</button></div><button class="btn add" data-feel=".4" type="button" data-add="">Add to bag</button></div><p class="fine">Sample price and date of a design concept.</p></div></div><p class="sr" aria-live="polite" data-say=""></p></div></section><section class="hour" id="details" aria-label="Details" style="--len:var(--l-details);--way:var(--w-details);--next:var(--w-night)"><div class="view shut" data-tone="night"><div class="scene cover"><div class="cam cover"><picture class="still cover" style="--tiny-l:url(data:image/webp;base64,UklGRn4AAABXRUJQVlA4IHIAAACwAwCdASocABAAPtFapkyoJSOiMAgBABoJZwC7ACHXX88Sln9UAADwPQmCtQkbAu+mdWYYYpoUnKB78wPTQy8DDcXCvPJepLsfdjmIygTVOahU6KCW30mjMag7yLKydY5+7qaEUj60GMHiuuOOzpw9egA=);--tiny-p:url(data:image/webp;base64,UklGRnQAAABXRUJQVlA4IGgAAADQAwCdASoQABcAPtFWpEwoJKOiMAgBABoJZwC7ACHXYAta1FLUgAAA99ySZDeDxfN5peDqstZGcl+NlT0yFaBYQaqIc3dNpRd0Y64EfUXcQB6/Cb3o05GeJftWnIgLCqUFqiTDqgAAAA==)"><source media="(max-width: 760px) and (max-aspect-ratio: 1/1)" srcSet="/skjaer/pic/dusk2.p.780.2945990c.avif 780w, /skjaer/pic/dusk2.p.1170.2945990c.avif 1170w, /skjaer/pic/dusk2.p.1560.2945990c.avif 1560w" sizes="(min-resolution: 2.5dppx) max(46vw, 32vh), (min-resolution: 1.7dppx) max(70vw, 49vh), max(87vw, 61vh)"/><img src="/skjaer/pic/dusk2.l.960.c68a0c36.avif" srcSet="/skjaer/pic/dusk2.l.960.c68a0c36.avif 960w, /skjaer/pic/dusk2.l.1440.c68a0c36.avif 1440w, /skjaer/pic/dusk2.l.1920.c68a0c36.avif 1920w, /skjaer/pic/dusk2.l.2400.c68a0c36.avif 2400w, /skjaer/pic/dusk2.l.2880.c68a0c36.avif 2880w, /skjaer/pic/dusk2.l.3840.c68a0c36.avif 3840w" sizes="(min-resolution: 1.9dppx) and (min-width: 1501px) and (max-width: 1800px) max(117vw, 201vh), max(145vw, 249vh)" width="3840" height="2240" alt="The speaker at dusk on its rock, the last light over the sea behind it." loading="lazy" decoding="async" data-pic="dusk2"/></picture></div><canvas class="cover" aria-hidden="true"></canvas></div><div class="veil cover" aria-hidden="true"></div><div class="paper cover"><div class="frame"><div class="plate"><canvas class="holes" aria-hidden="true"></canvas><svg class="outline" viewBox="0 0 1800 1050" preserveAspectRatio="none" role="img" aria-label="Drawing of the speaker from the side: 182 millimetres tall, 108 millimetres across."><g><path d="M1060.5 484.5C1030 485.5 1011.5 493 1011.5 515V922Q1152 956.5 1294.5 925V515C1294.5 494 1276 485.5 1247.5 484.5"></path><path d="M1011.5 922V945Q1152 983 1294 948.5V925"></path><path d="M1060.5 472V484.5Q1154 493 1247.5 484.5V472M1060.5 472C1060.5 467 1104 464.4 1154 464.4S1247.5 467 1247.5 472 1204 475.6 1154 475.6 1060.5 475 1060.5 472Z"></path><path d="M1026.5 931L1039 934Q1042.8 935 1042.8 938.5V945.5Q1042.8 950 1038.6 949.2L1026.4 946Q1022.4 945 1022.4 941.3V934.6Q1022.4 930.2 1026.5 931Z"></path><path d="M1275.1 630.2L1275.1 552.5C1275.6 551.2 1275.8 547.6 1278.0 544.8C1280.2 541.9 1284.9 538.8 1288.4 535.4C1291.9 532.0 1295.9 528.5 1298.8 524.4C1301.8 520.2 1304.4 515.5 1306.1 510.4C1307.8 505.3 1308.9 499.0 1309.0 493.8C1309.2 488.5 1308.2 483.2 1307.2 479.2C1306.1 475.2 1304.5 472.2 1302.6 469.8C1300.6 467.4 1298.6 465.8 1295.5 465.0C1292.4 464.2 1288.5 464.8 1284.2 465.0C1280.0 465.2 1274.1 465.3 1270.1 466.0C1266.1 466.7 1263.4 467.0 1260.3 469.2C1257.2 471.4 1253.9 474.9 1251.3 479.2C1248.7 483.4 1246.5 488.2 1244.7 494.8C1242.8 501.4 1241.3 511.3 1240.1 518.8C1238.9 526.2 1238.1 533.0 1237.6 539.6C1237.0 546.2 1236.9 555.2 1236.8 558.3L1235.9 628.8Q1237.2 632.9 1245.5 634.6M1270.1 466.0C1271.1 466.8 1274.4 467.8 1275.9 470.8C1277.4 473.9 1278.7 479.5 1279.0 484.4C1279.4 489.2 1279.0 495.0 1278.0 500.0C1277.0 505.0 1275.2 509.8 1272.8 514.6C1270.4 519.4 1266.7 524.6 1263.4 528.8C1260.1 532.9 1255.7 536.9 1253.0 539.6C1250.3 542.3 1248.5 542.6 1247.2 545.0C1245.8 547.4 1245.4 552.6 1245.1 554.2L1245.1 630.4Q1245.3 635.2 1250.1 635.2L1270.9 634.0Q1275.1 633.8 1275.1 629.6M1241.5 545.4C1240.9 544.1 1241.3 538.5 1242.0 533.3C1242.7 528.2 1244.2 521.0 1245.7 514.6C1247.2 508.2 1248.9 500.5 1250.9 494.8C1252.9 489.1 1255.0 484.4 1257.8 480.6C1260.6 476.9 1264.9 472.9 1267.6 472.3C1270.3 471.7 1272.6 474.2 1273.8 477.1C1275.1 480.0 1275.3 484.9 1275.1 489.6C1274.9 494.3 1274.2 500.2 1272.6 505.2C1271.0 510.2 1268.5 515.3 1265.5 519.8C1262.5 524.3 1257.9 528.7 1254.7 532.3C1251.4 535.9 1248.1 539.1 1245.9 541.2C1243.7 543.4 1242.2 546.7 1241.5 545.4Z"></path><path d="M1255.1 570.2a5.2 6.9 0 1 0 10.4 0a5.2 6.9 0 1 0 -10.4 0M1254.9 613.3a5.2 6.9 0 1 0 10.4 0a5.2 6.9 0 1 0 -10.4 0"></path></g><path class="dim" d="M1011 428H1292.5M1011 416V540M1292.5 416v124"></path><path class="dim up" d="M960 469V962M948 469h84M948 962h36"></path></svg><span class="tag tall num">182 mm</span><span class="tag across num">108 mm</span><div class="tag heavy"><span class="num">1.9 kg</span><button class="text units" type="button" aria-label="Show inches">Inches</button></div></div></div></div><div class="sheetpage words"><h2 class="sr">Field, in detail</h2><fieldset class="kind"><legend class="sr">Show</legend><label><input type="radio" name="facts" checked="" value="speaker"/>In use</label><label><input type="radio" name="facts" value="body"/>The speaker</label><label><input type="radio" name="facts" value="after"/>After you buy</label></fieldset><div class="pages" data-group="speaker"><section class="facts asked" data-group="speaker"><h3>In use</h3><dl><div><dt class="sr">Battery</dt><dd><b class="num">20 hours</b> <span>at half volume</span></dd></div><div><dt class="sr">Charging</dt><dd><b class="num">3 hours</b> <span>to charge, by USB-C</span></dd></div><div><dt class="sr">Connection</dt><dd><b class="num">Bluetooth</b> <span>two Fields play as a pair</span></dd></div><div><dt class="sr">Water</dt><dd><b class="num">IP67</b> <span>designed for dust and water</span></dd></div></dl><p class="note"><span class="wide">Design targets</span><span class="slim">Targets</span> of a concept, not test results.</p></section><section class="facts" data-group="body"><h3>The speaker</h3><dl><div><dt>Body</dt><dd>One billet of anodised aluminium. About 4,000 holes of 0.8 mm.</dd></div><div><dt>Sound</dt><dd>One driver fires up into a cone. Two passive radiators carry the low end.</dd></div><div><dt>Foot</dt><dd>Channels let rain run out. The charging port is under a flap.</dd></div><div class="size"><dt>Size</dt><dd>182 mm tall, 108 mm across, 1.9 kg.</dd></div></dl><p class="note"><span class="wide">Design targets</span><span class="slim">Targets</span> of a concept, not test results.</p></section><section class="facts" data-group="after"><h3>After you buy</h3><dl><div><dt>Delivery</dt><dd>Two working days, free.</dd></div><div><dt>Returns</dt><dd>30 days, free, also after a storm.</dd></div><div><dt>Warranty</dt><dd>Five years, salt and frost too.</dd></div><div><dt>Repair</dt><dd>Ten years. You swap a worn loop at home.</dd></div><div><dt>Care</dt><dd>Rinse it after a stormy week. Balm the leather twice a year.</dd></div></dl><p class="note">Sample terms of a design concept.</p></section></div></div></div></section><section class="hour is-last" id="night" aria-label="Night" style="--len:var(--l-night);--way:var(--w-night);--next:0"><div class="view shut" data-tone="night"><div class="scene cover"><div class="cam cover"><picture class="still cover" style="--tiny-l:url(data:image/webp;base64,UklGRngAAABXRUJQVlA4IGwAAADwAwCdASocABAAPtFYpEuoJSOhsAgBABoJZQCw7CHfZoBXenVba8IAAP7ZqpZxIgfJqB+1FLUm/p9+Mwtj5ECtEzTOTN+8SmLqBv8tIoQtUFL2eYHK61bDvDJjdEZ/Vovgd2vnyvQj/GSgAAA=);--tiny-p:url(data:image/webp;base64,UklGRnAAAABXRUJQVlA4IGQAAADQAwCdASoQABcAPtFUo0uoJKMhsAgBABoJZQCdACHYKx0acAbXbyAA/rxxiZbczEDoflq9HbrPSyRvvkol2B/rCOLrM0c8b0Wz0tJ99JUbnf+SHaX4E6CtLfd3+b7uavh1XYAA)"><source media="(max-width: 760px) and (max-aspect-ratio: 1/1)" srcSet="/skjaer/pic/night2.p.780.b2cf7744.avif 780w, /skjaer/pic/night2.p.1170.b2cf7744.avif 1170w, /skjaer/pic/night2.p.1560.fbe6a507.avif 1560w" sizes="(min-resolution: 2.5dppx) max(46vw, 32vh), (min-resolution: 1.7dppx) max(70vw, 49vh), max(87vw, 61vh)"/><img src="/skjaer/pic/night2.l.960.d88f8e2e.avif" srcSet="/skjaer/pic/night2.l.960.d88f8e2e.avif 960w, /skjaer/pic/night2.l.1440.d88f8e2e.avif 1440w, /skjaer/pic/night2.l.1920.d88f8e2e.avif 1920w, /skjaer/pic/night2.l.2400.d88f8e2e.avif 2400w, /skjaer/pic/night2.l.2880.d88f8e2e.avif 2880w" sizes="(min-resolution: 1.9dppx) and (min-width: 1501px) and (max-width: 1800px) max(81vw, 139vh), max(100vw, 171vh)" width="3840" height="2240" alt="The speaker on its rock at night, in the same place as before. Moonlight draws its right edge, a small lamp glows on its crown." loading="lazy" decoding="async" data-pic="night2"/></picture></div><canvas class="cover" aria-hidden="true"></canvas></div><div class="frame" aria-hidden="true"><div class="plate" data-lamp=""></div></div><div class="bye words"><div class="bye__in"><h2 data-feel=".6">Still there.</h2><p data-feel=".5">Nobody carried it in.</p><button class="btn lamp" type="button" data-feel=".5"><span class="lb">Turn it off</span></button><nav aria-label="More"><button class="link" type="button">Credits</button></nav><p class="fine">SKJÆR is a design concept. Nothing here is for sale.</p></div></div></div></section></main></div>
+  </body>
+</html>

@@ -1,0 +1,31 @@
+/* four speakers from above. The numbers are those of the picture: --ar its shape, --fx --fy what of it stays in the window */
+.four{position:absolute;inset:0;z-index:3;--ar:2.3734;--fx:.978;--fy:.4;--ph:max(var(--h),var(--page,100vw)/var(--ar));--d:var(--ld);pointer-events:none}
+/* a row speaks when the edge of the rock has passed it (--row comes from Rain) */
+.four .words{opacity:var(--b)}.four .frame,.four .frame>*{--come:clamp(0,(var(--in) - var(--row,.9))/.06,1)}
+.four.past{visibility:hidden}
+.four__rock{position:absolute;inset:0;will-change:opacity}.four.opens .four__rock:has(canvas[data-live]) .still{visibility:hidden}
+/* one plain line. On a wide window it ends the first row, beside the first speaker; on an upright tablet the last one, in two lines; on a phone it stands under the last shadow, where the rock is free. --row: when the edge of the rock has passed it */
+.view p.four__ask{position:absolute;z-index:1;pointer-events:none;right:calc(100% - 100%*(var(--lx) - var(--ld)*.58) + 12px);top:calc(var(--ly)*100%);translate:0 -50%;font-size:clamp(1.25rem,1.7vw,2rem);line-height:1.2;color:#f8f2e8;white-space:nowrap;opacity:min(var(--come),clamp(0,1 - var(--e,0)*12,1))}
+.lie{pointer-events:auto;position:absolute;left:calc((100% - var(--page,100vw))*var(--fx));top:calc(var(--ly)*100%);width:calc(100%*var(--lx) - (100% - var(--page,100vw))*var(--fx) + var(--ld)*50%);height:calc(var(--ld)*var(--ar)*100%);translate:0 -50%;padding:0 calc(var(--ph)*var(--ar)*var(--ld)*1.08 + 12px) 0 var(--pad);border:0;border-radius:0 99em 99em 0;background:none;color:#f8f2e8;display:flex;align-items:center;justify-content:space-between;gap:20px;text-align:left;cursor:pointer;opacity:min(var(--come),clamp(0,1 - var(--e,0)*12,1));-webkit-tap-highlight-color:transparent}
+/* the chosen name leaves last, just before the evening opens under it */
+.lie[aria-pressed=true]{opacity:min(var(--come),clamp(0,(.17 - var(--e,0))*12,1))}
+.lie__name{position:relative;font-size:calc(var(--ph)*.088);padding-bottom:.06em}
+.lie__name::after{content:'';position:absolute;left:0;right:0;bottom:4%;height:2px;background:currentColor;transform:scaleX(0);transform-origin:100% 0;transition:transform .4s var(--ease)}
+@media (hover:hover){.lie:hover .lie__name::after{transform:none;transform-origin:0 0}}
+.lie:focus-visible{outline-offset:-5px}.lie:active .lie__name{translate:0 1px}
+/* upright windows: --foot0 is how far above the lower edge the line stands */
+@media (min-width:761px) and (max-aspect-ratio:1/1){
+ .lie__name{font-size:calc(var(--ph)*.074)}
+ .view p.four__ask{--row:.93!important;top:calc(var(--l4)*100%)}.four__ask span{display:block}
+}
+@media (max-height:560px) and (min-aspect-ratio:1/1){.four{--fy:0}.lie__name{font-size:calc(var(--ph)*.07)}}
+@media (max-width:760px) and (max-aspect-ratio:1/1){
+ .four{--ar:.60826;--fx:1;--fy:0}
+ .lie{top:calc(var(--py)*100%);width:calc(100%*var(--px) - (100% - var(--page,100vw))*var(--fx) + var(--pd)*50%);height:calc(var(--pd)*var(--ar)*100%);flex-direction:column;align-items:flex-start;justify-content:center;gap:4px;padding:0 0 0 var(--pad)}
+ .lie__name{font-size:min(2.75rem,5.6svh)}
+}
+@media (max-width:760px) and (max-aspect-ratio:1/1){
+ .view p.four__ask{--row:.93!important;right:auto;left:calc((100% - var(--page,100vw))*var(--fx) + var(--pad));top:calc((var(--ph) - var(--h))*var(--fy) + var(--h) - var(--foot0));translate:0 -100%;font-size:clamp(1.0625rem,2.5svh,1.75rem);--foot0:clamp(14px,4svh,44px)}
+ .four .frame::before{--row:.93;content:'';position:absolute;left:0;right:0;top:calc((var(--ph) - var(--h))*var(--fy) + var(--h) - 20svh);height:20svh;background:var(--fade-warm) 0 0/100% 100%;opacity:min(var(--come),clamp(0,1 - var(--e,0)*12,1))}
+}
+@media (max-width:760px) and (max-aspect-ratio:54/100),(max-width:350px){.four__ask span{display:block}}

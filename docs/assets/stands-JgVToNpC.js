@@ -1,0 +1,1 @@
+import{h as e,r as t,y as n}from"./pictures-D2QRhR66.js";var r=e=>!!t(`rain_wet`,e)?.still,i=(i=e.o)=>r(i)&&!(n(`drops`)&&t(`rain_map`,i)?.bits===2);export{r as n,i as t};

@@ -1,0 +1,51 @@
+/* 14:10, cut in half. The names stand on the pale sky and sea: dark ink, thin lines to the parts. Everything has its place from live.js. */
+#inside .view:has(.half){--ar:var(--ar-l);color:#14181b;background:#9fb0bb;--x:var(--x-l);--y:var(--y-l);--w:var(--w-l);--ht:var(--h-l)}
+#inside .view:has(.half) .scene{position:absolute;inset:0;transform-origin:0 0;will-change:transform}
+#inside .view[data-covered]:has(>canvas[data-live]) .still{visibility:hidden}
+.spot{position:absolute;left:calc(var(--x)*100%);top:calc(var(--y)*100%);width:calc(var(--w)*100%);height:calc(var(--ht)*100%)}
+.spot img{position:absolute;inset:0;width:100%;height:100%;will-change:transform}
+/* the edge: a box that is moved, and in it the picture moved back */
+.gone{position:absolute;inset:0;overflow:hidden;will-change:transform}.gone>div{position:absolute;inset:0;will-change:transform}
+.half{position:absolute;z-index:2;left:var(--pad);top:var(--head);font-size:clamp(2.25rem,4.6vw,5.5rem);white-space:nowrap}
+.inner{position:absolute;inset:0;z-index:2;list-style:none;padding:0;pointer-events:none}
+.inner li{position:absolute;left:0;top:0;opacity:0;will-change:opacity;color:#090c0e}.inner p{font-weight:470}
+.inner li>div{position:absolute;left:0;top:0;width:max-content}.inner .l>div{text-align:right}.inner .l h3{margin-left:auto}
+/* soft light behind the names: the rock is too restless for small letters */
+.mist{position:absolute;z-index:1;background:var(--mist) 0 0/100% 100%;pointer-events:none;opacity:0;will-change:opacity}
+.inner h3{width:max-content;margin-bottom:3px}
+.view .inner p{line-height:1.4}
+.ln{position:absolute;height:1px;background:currentColor;transform-origin:0 50%}.ln.in{background:#fff}
+.inner .l .ln{transform-origin:0 50%}.inner .r .ln{transform-origin:100% 50%}
+.inner b,.reach b{position:absolute;width:7px;height:7px;margin:-3px 0 0 -3.5px;border-radius:50%;background:#fff}
+.reach{display:none;position:absolute;inset:0;z-index:2;pointer-events:none;opacity:0;will-change:opacity}.reach .ln{left:0;top:0;width:1px;transform-origin:0 0}
+/* ?try=pass, a wide window: the name comes with the edge and stays, the sentence only at the newest. Whoever points at a name gets its sentence */
+.each li{transition:opacity .16s}.each li.on{opacity:1;transition:opacity .3s}.each .ln{transform:scaleX(0);transition:transform .5s var(--ease)}.each .on .ln{transform:none}
+.each p{opacity:0;transition:opacity .16s}.each .now p,.each li.on:has(h3:hover) p{opacity:1;transition:opacity .3s .06s}.each:has(.on h3:hover) .now:not(:has(h3:hover)) p{opacity:0;transition:opacity .16s}.each .on h3{pointer-events:auto}
+/* two lines beside the speaker: in one its end stands close to the first name, Cone */
+@media (min-width:1000px) and (min-aspect-ratio:1/1){.passes .half span{display:block}}
+@media (max-height:700px) and (min-aspect-ratio:1/1){.passes .inner h3{font-size:1.1875rem;margin-bottom:0}.view.passes .inner p{font-size:1rem;line-height:1.34}}
+/* what you take in the hand: the edge, and a knob */
+.blade{position:absolute;inset:0;z-index:3;pointer-events:none}
+.blade>i{position:absolute;left:-.75px;width:1.5px;background:#fff;transform-origin:0 100%}
+.blade span{position:absolute;left:-22px;margin-top:-8px;width:44px;height:16px;color:var(--ink)}
+.blade span::before{content:'';position:absolute;left:14.5px;top:.5px;width:15px;height:15px;border-radius:50%;background:#fff;box-shadow:0 0 0 1.5px var(--ink)}
+.blade svg{position:absolute;inset:0;transition:opacity .4s}.known .blade svg{opacity:0}.held .blade svg{opacity:1}
+.blade input{position:absolute;left:-22px;margin:-22px 0 0;width:44px;height:44px;opacity:0;pointer-events:none}
+.blade input:focus-visible~span{outline:2px solid currentColor;outline-offset:4px;border-radius:var(--radius)}
+.grab{position:absolute;z-index:4;cursor:ew-resize;touch-action:pan-y}
+html:not(.js) .mist,html:not(.js) .grab,html:not(.js) .blade,html:not(.js) .inner .ln,html:not(.js) .inner b{display:none}
+html:not(.js) #inside .inner{position:static;padding:26svh var(--pad) 0}html:not(.js) #inside .inner li,html:not(.js) #inside .inner li>div{position:static;opacity:1}
+@media (min-width:761px) and (max-aspect-ratio:1/1){.half{font-size:5.3vw}}
+@media (max-width:1000px) and (min-aspect-ratio:1/1),(max-height:560px) and (min-aspect-ratio:1/1){.inner h3{font-size:1.1875rem;margin-bottom:0}.view .inner p{font-size:1rem;line-height:1.34}}
+@media (max-width:760px) and (max-aspect-ratio:1/1){
+ #inside .view:has(.half){--ar:var(--ar-p);--x:var(--x-p);--y:var(--y-p);--w:var(--w-p);--ht:var(--h-p);--fyp:0;--ph:max(var(--h),var(--page,100vw)/.4615);--fx:.5035;--fy:.4}
+ /* never smaller than the last frame of the film that leads here (720 x 1560), also when the bars of the browser make the window short: place.js counts the same */
+ #inside .scene>.still{inset:auto;width:calc(var(--ph)*var(--ar));height:var(--ph);left:calc((var(--page,100vw) - var(--ph)*var(--ar))*var(--fx));top:calc((var(--h) - var(--ph))*var(--fy))}
+ .half{font-size:3.25rem;white-space:normal}.half span{display:block}
+ .inner{inset:var(--head) var(--pad) auto}.inner .ln,.inner b{display:none}.inner li.l>div{text-align:left}.inner .l h3{margin-left:0}.inner li>div{position:static;width:auto;max-width:none!important;transform:none!important}.inner li{right:0}
+ .reach{display:block}
+}
+/* a low phone: one line, so that the edge does not pass through the words */
+@media (max-width:760px) and (max-aspect-ratio:1/1) and (min-aspect-ratio:54/100){.half{font-size:10.2vw;white-space:nowrap}.half span{display:inline}}
+/* nothing in here follows the scroll by itself: with values that stand still the browser stops here instead of working out every name again at each step */
+.inner li,.reach>*,.blade>*,.half span{--in:1;--out:0;--a:1;--b:1}

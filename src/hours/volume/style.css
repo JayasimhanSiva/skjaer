@@ -1,0 +1,41 @@
+/* 07:30. .obj is the 3600 x 2100 frame of the render; everything in it is placed in shares of that frame. */
+/* In a flat window the crown is placed from below, so that under the ring there is always the same room for the words (.555). */
+/* The crown fills the picture. --z: how near. --at: which place of the frame lies under the middle of our wordmark: the dark ring between two bright edges (scripts/check/ground.py
+   finds it). The name on the glass is above the window: it would stand right under ours. */
+#volume .obj{--z:1.28;--at:.135;--ow:calc(max(var(--page,100vw),var(--h)*1.7143)*var(--z));position:absolute;left:clamp(var(--page,100vw) - var(--ow),var(--pad) + 3.3rem - var(--at)*var(--ow),0px);top:min(calc(var(--ow)*-.0904),calc(var(--h) - var(--ow)*.555));width:var(--ow);aspect-ratio:3600/2100}
+#volume .obj>*,#volume .up>*{position:absolute}#volume .up{inset:0}#volume .base{inset:0}#volume .base img{object-fit:fill}
+#volume .water{left:16.5%;top:0;width:70.7%;height:56.5%}
+#volume .level{inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
+.turn{left:3%;width:93%;top:26%;height:58%;cursor:grab;touch-action:pan-y;border:0;background:none;clip-path:polygon(0 0,14% 20%,30% 42%,43% 52.5%,50% 54%,57% 53.5%,72% 45.5%,88% 18%,100% 0,97% 30%,80% 70%,50% 100%,22% 72%,3% 32%)}
+.turn:active{cursor:grabbing}.turn:focus-visible{outline:none}.level .focus{opacity:0}.turn:focus-visible~.level .focus{opacity:1}
+.glass{left:17.6%;width:68.6%;top:-22%;height:77%;border-radius:50%;border:0;background:none;cursor:pointer}.glass:focus-visible{outline-offset:-8px;border-radius:50%}
+/* one small light, in the metal itself */
+#volume .led{left:48.18%;top:86.5%;width:7.03%;aspect-ratio:1;transform:translate(-50%,-50%);background:var(--led-low) 0 0/100% 100%;pointer-events:none}
+#volume .lit .led{background-image:var(--led)}
+/* only an upright window needs it: in a wide one the words stand below the ring, on the plain body, and the gold on the right is seen whole */
+#volume .shade{position:absolute;inset:auto 0 0 0;display:none;z-index:1;pointer-events:none}
+.read{position:absolute;left:var(--pad);bottom:calc(var(--sill) + clamp(10px,2.6svh,30px));z-index:2;display:grid;grid-template-columns:auto auto;align-items:end;justify-content:start;text-align:left;pointer-events:none;--big:clamp(2.75rem,min(8.2vw,15svh,7.05vw + .58rem),13rem);--no:calc(var(--big)*.44)}
+/* 7.05vw: up to there the words, the air beside them and room for 100 end before the glow of the lamp */
+/* what to do is the largest word, as large as "Still there."; it gets heavier with the ring (loud.js). It is laid out in a box of its own whose size is fixed, so a change of its weight ends there (loud.js: from 40 on it reaches a little beyond it).
+   4.2525: its width in em, the same at every weight. The number stands beside it on the same line, in a place that is wide enough for 100 */
+.read h2{font-size:var(--big);line-height:1.12;width:4.2525em;height:1.12em;position:relative}
+.loud{position:absolute;inset:0;contain:layout size style;white-space:nowrap;text-align:left;font-variation-settings:'FLAR' 100,'VOLM' 40,'wght' 500;letter-spacing:-.03em;font-kerning:normal;text-rendering:geometricPrecision}
+.vol{font-size:var(--no);line-height:1;width:1.85em;margin-left:calc(var(--big)*.45);font-weight:500;font-variation-settings:'FLAR' 100;letter-spacing:-.03em;margin-bottom:calc(var(--big)*.1545 - var(--no)*.0945)}      /* both on one line */
+/* the water is a picture of the sound, not a measurement. The label follows the sentence and takes no part in the width of the row: the number beside the headline stays where it is */
+.read .tale{position:absolute;white-space:pre}@media (max-width:760px) and (max-aspect-ratio:1/1){.read .tale{position:static;white-space:normal}}
+.read p{grid-column:1/-1;margin-top:calc(var(--big)*.042 + 4px)}      /* 12 px of air between the foot of the p, where it is thickest, and the small line */
+@media (max-height:560px) and (min-aspect-ratio:1/1){#volume .obj{--z:1.46;--at:.24}.read{--big:min(6.05vw,15svh)}}      /* here the lamp stands nearer to the words */
+/* in a flat window the bright rim of the glass passes right under Menu (1.5). The rim alone has less light there and gets it back along its way (live.js puts it where Menu stands): 4.8. Glass and metal beside it, 12 and 8, stay as they are */
+#volume .rim{display:none;left:71.111%;top:0;width:16.667%;height:50.476%;pointer-events:none}@media (min-aspect-ratio:3/2){#volume .rim{display:block}}
+@media (max-width:760px) and (max-aspect-ratio:1/1){
+ #volume .obj{--ow:calc(max(var(--h) + 140px,var(--page,100vw)*2.17)*1.7143);left:calc(50% - var(--ow)*.51945);top:-140px}      /* the edge of the crown fills the picture. The name on the glass would stand right under ours */
+ #volume .base{left:38.4829%;right:auto;width:26.9231%}#volume .water{left:38.4829%;width:26.9231%}
+ .glass{left:36%;width:32%;top:0;height:66%;border-radius:0}.turn{left:34%;width:36%;top:64%;height:17%;clip-path:none}
+ #volume .shade{display:block;height:34%;background:var(--fade) 0 0/8px 100% repeat-x}
+ .read{left:var(--pad);--big:min(15.4vw,5rem);--no:calc(var(--big)*.5);right:var(--pad);grid-template-columns:auto 1fr;justify-content:stretch;text-align:left;bottom:calc(var(--sill) + 16px)}.vol{justify-self:end;text-align:right;margin-left:0}.read p{font-size:max(1rem,min(1.0625rem,4.2vw));text-wrap:balance}
+}
+@media (max-width:760px) and (max-aspect-ratio:1/1) and (min-aspect-ratio:54/100){#volume .obj{--ow:calc(max(var(--h) + 118px,var(--page,100vw)*2.17)*1.7143);top:-118px}}
+@media (max-width:760px) and (max-aspect-ratio:1/1) and (min-aspect-ratio:60/100){
+ #volume .level{visibility:hidden}      /* the arc of the level would run through the words; the number says the same */
+ .read{--big:14vw;bottom:calc(var(--sill) + 10px)}.read p{line-height:1.36}
+}

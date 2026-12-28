@@ -1,0 +1,92 @@
+/* One type family, one line weight, colours sampled from the pictures at each hour. */
+@font-face{font-family:Commissioner;src:url(/fonts/commissioner.woff2) format('woff2');font-weight:100 900;font-display:swap}
+@font-face{font-family:Jost;src:url(/fonts/jost.woff2) format('woff2');font-weight:500;font-display:swap}
+@font-face{font-family:CommissionerFallback;src:local('Arial');size-adjust:101%;ascent-override:97%;descent-override:25%}
+/* --head: height of the header, every headline starts below it.
+   --sill: the calm under the lowest words. --pad: side margin. */
+/* registered, so that a script can read them in px */
+@property --head{syntax:'<length>';inherits:true;initial-value:88px}@property --sill{syntax:'<length>';inherits:true;initial-value:16px}
+/* --bar: how much higher the window gets when a phone puts its address bar away. A picture always fills the high window, so nothing moves and nothing is empty when that happens; the words stand above the
+   place of the bar (--sill), and every length of scroll counts in the low window (svh). On a computer it is 0 */
+@property --bar{syntax:'<length>';inherits:true;initial-value:0px}@property --fyp{syntax:'<number>';inherits:true;initial-value:0}
+:root{--bar:calc(100lvh - 100svh);--head:88px;--sill:calc(clamp(10px,1.8svh,22px) + var(--bar));--pad:clamp(20px,2.8vw,48px);--radius:2px;--ease:cubic-bezier(.2,.7,.1,1);--dz:1.32;--dx:.3}
+@media (max-width:760px) and (max-aspect-ratio:1/1){:root{--head:68px;--sill:calc(6px + var(--bar))}}
+@media (max-height:560px) and (min-aspect-ratio:1/1){:root{--head:60px;--sill:calc(4px + var(--bar))}}
+/* large screens: everything a little larger */
+@media (min-width:1800px){html{font-size:clamp(112.5%,.98vw,150%)}:root{--head:5.25rem}}
+/* --dz, --dx: how near the camera comes for the drawing, and where it looks. Colours and Details share it */
+@media (max-width:1100px) and (min-aspect-ratio:1/1),(max-height:700px) and (min-aspect-ratio:1/1){:root{--dz:1.1;--dx:0}}
+[data-tone=dawn]{--top:#cfcac8;--lamp:#ffb48a;--sky:#d9cdc6;--ink:#1b2430;--ink-2:#36414e;--on:#eef0f2;--on-2:#c9d0d8;--ground:#1d242d;--btn:#f0ece8;--btn-ink:#1b2430}
+[data-tone=morning]{--top:#4a4d51;--lamp:#ffd7a6;--sky:#3a3d42;--ink:#f1f2f3;--ink-2:#d0d4d9;--on:#f1f2f3;--on-2:#c6cbd1;--ground:#15181c;--btn:#f1f2f3;--btn-ink:#15181c}
+[data-tone=evening]{--top:#d8d2bd;--lamp:#ffb765;--sky:#eadfcb;--ink:#231d17;--ink-2:#40362b;--on:#f8f2e8;--on-2:#ded3c3;--ground:#1f1b17;--btn:#f8f2e8;--btn-ink:#231d17}
+[data-tone=rain]{--top:#a9b1b6;--lamp:#e4eef3;--sky:#b4bcc1;--ink:#182026;--ink-2:#323c43;--on:#eff2f4;--on-2:#c5ced4;--ground:#1d2428;--btn:#eef2f4;--btn-ink:#182026}
+[data-tone=night]{--top:#1a212d;--lamp:#ffc27a;--sky:#222b39;--ink:#e8edf3;--ink-2:#b9c3cf;--on:#e8edf3;--on-2:#b4bdc8;--ground:#0d1117;--btn:#e8edf3;--btn-ink:#10151c}
+[data-tone=midday]{--top:#d3d4d5;--lamp:#ffffff;--sky:#d3d4d5;--ink:#1d2023;--ink-2:#363b40;--on:#f1f2f3;--on-2:#cdd1d5;--ground:#1b1d20;--btn:#f1f2f3;--btn-ink:#1d2023}
+/* the tone of the hour on screen sits on <body>, for the ground. Every view has its own, so the change stops at <main>: without its fixed values every word
+   of every hour was worked out again in the moment one hour becomes the next (566 elements, 70 ms on a phone). It may not sit on <html>: what changes there counts as changed everywhere */
+main{--top:#d3d4d5;--lamp:#ffffff;--sky:#d3d4d5;--ink:#1d2023;--ink-2:#363b40;--on:#f1f2f3;--on-2:#cdd1d5;--ground:#1b1d20;--btn:#f1f2f3;--btn-ink:#1d2023;color:#f1f2f3;accent-color:auto;scrollbar-color:#7d8085 #1d2023}.view{accent-color:var(--lamp)}
+*{box-sizing:border-box;margin:0}
+html{-webkit-text-size-adjust:100%;overscroll-behavior-y:none;scrollbar-color:#7d8085 #1d2023;scrollbar-width:thin;overflow-x:hidden;overflow-y:scroll}
+body{accent-color:var(--lamp);font:400 1rem/1.5 Commissioner,CommissionerFallback,sans-serif;color:var(--on);background:var(--ground);font-variation-settings:'FLAR' 0;word-spacing:.07em;-webkit-font-smoothing:antialiased;overflow-x:clip}
+button,select,input{font:inherit;color:inherit}
+a{color:inherit}
+[hidden]{display:none!important}
+[tabindex="-1"]:focus{outline:none}
+:focus-visible{outline:2px solid currentColor;outline-offset:4px;border-radius:var(--radius)}
+::selection{background:var(--lamp);color:#1a1612}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.skip{position:fixed;left:var(--pad);top:-80px;z-index:20;background:var(--btn);color:var(--btn-ink);padding:12px 18px}.skip:focus{top:16px}
+
+/* ---------- an hour: a full-screen view that stays while the next one opens over it */
+/* clip: a view that is enlarged may not make the page wider, or a phone zooms out.
+   --len: how long the hour stands, --way: the stretch before it in which the camera comes to it, --next: the one after it; in screens. An hour stays behind the camera until the next one stands */
+.hour{overflow-x:clip;pointer-events:none;position:relative;height:calc(100lvh + (var(--way) + var(--len) + var(--next))*100svh);margin-top:calc(-100lvh - var(--way)*100svh)}
+/* a link into the page, before the engine runs: the hour itself, not the one before it that still stands at its beginning */
+html:not(.runs) .hour:target{z-index:2}
+.hour.is-first{margin-top:0}
+.view{pointer-events:auto;position:sticky;top:0;height:100lvh;overflow:clip;isolation:isolate;color:var(--on);--in:1;--out:0;--say:1;--h:100lvh;--ph:max(var(--h),var(--page,100vw)/var(--ar,1.7143));--fx:.5;--fy:.62}
+/* awake, the pictures do not move with the page at all: which hour is seen is decided by the engine, and however far somebody leaps, the window is never without one */
+.runs.hold .view{position:fixed;left:0;width:100%}
+.raw :is(#volume,#round) svg{visibility:hidden}
+.curved :is(svg.level,.dial svg,.faces svg){display:none}
+/* and then they come softly, each to its own strength */
+.drawn :is(#volume,#round) svg{animation:drawn .25s linear both}@keyframes drawn{from{opacity:0}}
+.hold .view.shut{visibility:hidden}
+/* an hour that is neither on screen nor next is not laid out at all, and its pictures are not asked for */
+.hold .view.shut:not(.near,.laid),[data-later]{display:none!important}
+.hold .view.laid{contain:layout paint style}
+html:not(.js) .hour{height:auto;margin:0}html:not(.js) .view{position:relative}
+/* a drawing cut off at the edge of its box needs a program of its own (110 ms on a phone), and ours all stay inside */
+svg:not(:root){overflow:visible}
+/* painted once before its time, unseen (day.js, rehearse) */
+.view.waits,.view.waits *{pointer-events:none!important}       /* its words cannot be read: nothing of it answers */
+/* one of each kind of drawing (kinds.js): three pixels in the corner, painted and not seen, like an hour that is rehearsed */
+.kinds{opacity:.002;position:fixed;z-index:20;left:2px;bottom:2px;width:3px;height:3px;overflow:hidden;pointer-events:none}.kinds *{display:block}
+.view.splits,.view.splits>*{will-change:translate}
+.hold .view.shut:is(.rehearse,.soon,.tabbed){visibility:visible;pointer-events:none;opacity:.002!important}
+/* the picture, over its own blurred copy, so an hour is never empty while a file is on its way */
+.still{display:block;background:var(--tiny-l) calc(var(--fx)*100%) calc(var(--fy)*100%)/cover}
+.still img{display:block;width:100%;height:100%;object-fit:cover;object-position:calc(var(--fx)*100%) calc(var(--fy)*100%)}
+.cover,.cover>img,.view canvas.cover{position:absolute;inset:0;width:100%;height:100%}
+canvas{pointer-events:none}canvas:not([data-live]){visibility:hidden}
+/* a box that lies exactly on the covering picture: children are placed in shares of the photograph (--ar, --fx, --fy as the picture) */
+.frame{position:absolute;width:calc(var(--ph)*var(--ar));height:var(--ph);left:calc((var(--page,100vw) - var(--ph)*var(--ar))*var(--fx));top:calc((var(--h) - var(--ph))*var(--fy))}
+/* the words of an hour: gone before the camera starts, there when it has arrived (core/take.js) */
+.words{opacity:var(--say)}.view.comes .words{transition:opacity .3s linear}.view.leaves .words{opacity:0!important;transition:opacity .15s linear}.view.hint .words{opacity:.996!important}.view.hint.halfstep .words{opacity:.998!important}
+.big{font-weight:500;font-variation-settings:'FLAR' 100;letter-spacing:-.028em;word-spacing:0;line-height:.94}
+.view h2{font-weight:500;font-variation-settings:'FLAR' 100;letter-spacing:-.022em;word-spacing:0;line-height:1.02;text-wrap:balance}
+.view h3{font-size:1.5rem;line-height:1.15;font-weight:560;letter-spacing:-.012em}
+.view p,.view dd,.view li{font-size:1.0625rem;line-height:1.5;text-wrap:pretty}
+
+/* ---------- the camera on its way: one canvas over all hours, under the header (core/take.js) */
+.take{position:fixed;inset:0 0 auto;height:100lvh;z-index:5;pointer-events:none}.take>div,.take canvas{position:absolute;inset:0;width:100%;height:100%}.take canvas{will-change:opacity}
+
+/* what fades or moves with the scroll has a layer of its own, so it is painted once and then only moved */
+.near .words{will-change:opacity}
+
+/* upright phones. The pictures of camera A are 1800 x 3900 there; a short window (a browser with its bars) looks at their lower part, so that
+   headline, speaker and what you can press all have their place. --fy0: that place for the low window; --fyp: the same place in the high one. --lift: how far Colours and Details stand higher, under the bar it cannot be seen. --sh: how much smaller the drawing gets */
+@media (max-width:760px) and (max-aspect-ratio:1/1){:root{--fy0:0;--pho:max(100lvh,var(--page,100vw)/.4615);--fyp:min(1,var(--fy0)*max(1,tan(atan2(var(--pho) - 100svh,max(.01px,var(--pho) - 100lvh)))));--lift:80px;--sh:.22}.still{background-image:var(--tiny-p)}}
+@media (max-width:760px) and (max-aspect-ratio:1/1) and (min-aspect-ratio:49/100){:root{--fy0:.56;--lift:100px;--sh:.26}}
+@media (max-width:760px) and (max-aspect-ratio:1/1) and (min-aspect-ratio:54/100){:root{--fy0:.8;--lift:40px;--sh:.38}}
+@media (max-width:760px) and (max-aspect-ratio:1/1) and (min-aspect-ratio:64/100){:root{--fy0:.9;--lift:20px;--sh:.48}}

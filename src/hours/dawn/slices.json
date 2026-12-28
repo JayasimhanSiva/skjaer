@@ -1,0 +1,2 @@
+{ "l": [["midday", 0.163], ["evening", 0.318], ["night", 0.491], ["dawn", 1]],
+  "p":[["evening", 0.15], ["night", 0.3], ["dawn", 1]] }

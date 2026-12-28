@@ -1,0 +1,42 @@
+/* 12:00. The rock is laid out in ../round/style.css: the same camera. --s: px per mm; the numbers there are those of framing.js, near */
+#year .view:has(canvas[data-live]) .plate{opacity:0}
+/* all words on the rock are dark ink in the light months and light when the low sun leaves the rock dark (live.js), so nothing has to be laid under them */
+#year .every,.months{color:var(--ink);transition:color .2s}
+/* on half-lit rock neither ink can be read: the headline and the months step back for that moment and come back in the other one (season.js, wordsAt). The header stays, in full black or white for this one hour */
+#year :is(.every h2,.months ol){opacity:var(--there,1)}.top[data-at=year]{--dark:#000;--light:#fff}#year .months{color:#050505}#year .dim .months{color:#fff}#year .dim .every{color:var(--on)}
+/* one line over the names of the months. It leaves with the last light, together with the shadow and the words in it */
+#year .every{left:var(--pad);right:var(--pad);bottom:calc(var(--sill) + clamp(12px,2.6svh,32px) + 52px + clamp(0px,.6svh,8px))}#year .every h2{font-size:clamp(2.25rem,5vw,6.5rem);width:max-content;max-width:100%}
+/* the year has come round: other words in the same place. The old ones are gone before the new ones come */
+#year h2{display:grid}#year h2 span{grid-area:1/1;transition:opacity .22s linear .2s}#year h2 .june,#year h2.again span:first-child{transition:opacity .18s linear}#year h2.again .june{transition:opacity .22s linear .2s}#year h2 .june,#year h2.again span:first-child{opacity:0}#year h2.again .june{opacity:1}
+.view p.noon{position:absolute;left:0;top:0;transform-origin:0 0;white-space:nowrap;--num:calc(var(--s)*39);
+  transform:translate(calc(var(--sx) - var(--s)*54 - 20px),calc(var(--sy) - var(--s)*5)) rotate(5.4deg) translate(-100%,-50%)}
+.noon__len{display:block;font-size:var(--num);line-height:.94;letter-spacing:-.03em;font-weight:500;font-variation-settings:'FLAR' 100;word-spacing:0}
+.noon__n i{display:inline-block;width:.585em;text-align:center;font-style:normal;letter-spacing:0}.noon__n{margin-left:-.05em}
+.noon__of{display:block;font-size:clamp(1.125rem,1.35vw,1.75rem);line-height:1.3;margin-top:.35em}
+.noon__day{font-weight:650}
+/* set: everything the number and the date can say, one over the other (live.js) */
+.view p.noon.set{width:max-content;min-width:0;max-width:none}.noon.set .noon__len{display:grid;justify-content:start;justify-items:start;transform-origin:0 100%}.form{grid-area:1/1;white-space:nowrap}.stack{display:inline-grid;justify-items:start}.stack>i{grid-area:1/1;font-style:normal;visibility:hidden}.stack>i.on{visibility:inherit}
+#year .noon>*{opacity:var(--body,1)}
+.view p.tall{position:absolute;left:0;top:0;transform-origin:0 0;visibility:hidden;white-space:nowrap;font-size:var(--size,2rem);line-height:1.08;letter-spacing:-.015em;font-weight:500;font-variation-settings:'FLAR' 100;word-spacing:0}.tall i{font-style:normal}
+/* seven names, one is now. The slider itself is not seen; the whole row is the place to touch */
+.months{position:absolute;z-index:2;left:var(--pad);right:var(--pad);bottom:calc(var(--sill) + clamp(12px,2.6svh,32px));cursor:pointer;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.months ol{list-style:none;padding:0;display:flex;justify-content:space-between}
+.view .months li{display:inline-grid;align-items:center;justify-items:center;height:52px;font-variation-settings:'wght' 420;font-size:clamp(1.125rem,1.5vw,1.75rem);line-height:1.2;letter-spacing:-.01em;white-space:nowrap}
+/* the thin name and the heavy one lie over each other, both laid out once, and only which of them is seen changes, in 0.15 s. The one that comes is there before the other one goes, so the name never grows pale in between */
+.months li>span,.months li::after{grid-area:1/1}.months li>span{transition:opacity .07s linear}.months li.is-now>span{opacity:0;transition-delay:.08s}
+.months li::after{content:attr(data-m);opacity:0;transition:opacity .1s linear .05s;font-variation-settings:'wght' 690}.months li.is-now::after{opacity:1;transition-delay:0s}
+html:not([data-motion=full]) .months li>span,html:not([data-motion=full]) .months li::after{transition:none}
+.months input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;pointer-events:none}
+.months:has(:focus-visible){outline:2px solid currentColor;outline-offset:2px;border-radius:var(--radius)}
+@media (max-width:1400px){.view p.noon{--num:calc(var(--s)*36)}.noon__of{white-space:normal;width:9.2em}}
+@media (max-width:1240px){.months li span+span{display:none}.months li::after{content:attr(data-s)}}
+@media (max-width:1000px) and (min-aspect-ratio:1/1),(max-height:560px) and (min-aspect-ratio:1/1){#year .every{bottom:calc(var(--sill) + 48px)}#year .every h2{font-size:2.125rem}.months{bottom:calc(var(--sill) + 4px)}.view .months li{height:44px}.noon__of{font-size:1.0625rem}}
+@media (min-width:761px) and (max-aspect-ratio:1/1){.months{bottom:calc(var(--sill) + 14px)}}      /* upright tablets: in June a thin crack runs through the first name, 12 px higher */
+@media (max-width:760px) and (max-aspect-ratio:1/1){
+ .view p.noon{--wide:calc(var(--s)*108 - 26px);width:min-content;min-width:calc(var(--wide)*.78);max-width:var(--wide);--num:calc((var(--s)*108 - 26px)/2.55);transform:translate(calc(var(--page,100vw)*.5 + var(--s)*7),calc(var(--sy) - var(--s)*54 - 14px)) translate(-50%,-100%)}
+ .noon__len{white-space:nowrap}.noon__of{white-space:normal;width:auto;font-size:var(--of,1.0625rem);line-height:1.28}.noon__of>span{display:block;width:max-content;white-space:nowrap}
+ .tall:not(.lone) i{display:block}
+ /* three short lines on the left: the shadow grows past them, never through them */
+ #year .every{top:var(--head);bottom:auto;right:auto}#year .every h2{font-size:clamp(1.8125rem,min(10.8vw,5.2svh),2.75rem);width:min-content}
+ .months{bottom:calc(var(--sill) + 10px)}.view .months li{font-size:1.1875rem}
+}

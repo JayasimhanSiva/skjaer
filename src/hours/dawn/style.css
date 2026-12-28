@@ -1,0 +1,57 @@
+/* 05:48. --e1 to --e3: where one hour meets the next, in shares of the picture, from slices.json (--c1 to --c3, entry-server.jsx); live.js moves them. */
+#dawn .view{--ar:1.7143;--hor:.285;--e1:var(--c1);--e2:var(--c2);--e3:var(--c3);--w:calc(var(--ph)*var(--ar));--l:calc((var(--page,100vw) - var(--w))*var(--fx));--hz:calc((var(--h) - var(--ph))*var(--fy) + var(--ph)*var(--hor))}
+/* the words leave while the strips slide shut, so that the speaker stands alone in the whole window */
+#dawn .words{opacity:var(--say);transition:opacity .15s linear}.opens #dawn .words{opacity:0;pointer-events:none}.opens #dawn .words *{pointer-events:none}
+/* s364: tied to Dawn. As a bare .open it also met the header while the menu was open (.top.open) and took it out of the window */
+#dawn .open{position:absolute;inset:0;will-change:transform,opacity}.boxlate #dawn .open{will-change:auto}
+.holding main{max-height:calc(var(--hold,9999px) + 100svh);overflow:clip}
+/* the headline stands on the horizon, and every hour prints it in its own ink */
+#dawn h1{position:absolute;z-index:2;left:0;right:0;padding:.1em 0 .14em calc(var(--pad) - .03em);bottom:calc(var(--h) - var(--hz) - .238em);font-size:min(var(--page,100vw)*.1386,calc((var(--hz) - var(--head)*.8)/.72));white-space:nowrap;color:transparent;
+ background:var(--ink-midday) 0 0/max(0px,calc(var(--l) + var(--e1)*var(--w))) 100% no-repeat,var(--ink-evening) 0 0/max(0px,calc(var(--l) + var(--e2)*var(--w))) 100% no-repeat,var(--ink-night) 0 0/max(0px,calc(var(--l) + var(--e3)*var(--w))) 100% no-repeat,var(--ink-dawn) 0 0/var(--page,100vw) 100% no-repeat;-webkit-background-clip:text;background-clip:text}
+#dawn h1::selection,#dawn h1 ::selection{color:#1a1612}
+/* what it is, what it costs and the button: in the hour that is now, beside the speaker */
+.say{position:absolute;z-index:2;left:calc(var(--l) + .742*var(--w));right:var(--pad);bottom:calc(var(--sill) + clamp(20px,3.4svh,44px))}
+.say::before{content:'';position:absolute;z-index:-1;inset:-46px -60px -40px -44px;background:var(--spot) 0 0/100% 100% no-repeat;pointer-events:none}
+.say p{font-size:clamp(1.125rem,1.42vw,1.75rem);line-height:1.34;letter-spacing:-.008em;margin-bottom:18px;color:#f7f9fb;text-wrap:balance}
+.buyline{display:flex;align-items:center;gap:10px 20px;flex-wrap:wrap}.buyline .num{font-size:1.0625rem;color:#f7f9fb}
+.offer{display:block;margin:4px 0 -14px;color:#f7f9fb}html[data-motion=full]:not([data-offered]) .offer,html:not(.js) .offer{display:none}
+#dawn .shade{position:absolute;z-index:1;inset:58% 0 0 60%;background:var(--br) 0 0/100% 100% no-repeat}
+@media (forced-colors:active){#dawn h1{color:CanvasText;background:none}}
+/* small landscape windows, also a laptop at 200 % zoom: the words take the left side, under the slices */
+@media (max-width:1000px) and (min-aspect-ratio:1/1){.say{left:var(--pad);right:auto;width:min(30rem,50vw);bottom:calc(var(--sill) + 14px)}.say p{margin-bottom:10px}#dawn .shade{inset:36% 34% 0 0;background:var(--bl) 0 100%/118% 100% no-repeat}}
+@media (min-width:761px) and (max-aspect-ratio:1/1){#dawn .view{--fx:.72}#dawn h1{font-size:13.4vw}.say{left:var(--pad);width:60vw}#dawn .shade{inset:66% 0 0 0;background:var(--fade) 0 0/8px 100% repeat-x}}
+@media (max-width:760px) and (max-aspect-ratio:1/1){
+ #dawn .view{--ar:.461538;--hor:.3135;--fy:var(--fyp)}
+ #dawn h1{font-size:min(var(--page,100vw)*.256,calc((var(--hz) - var(--head)*.8)/1.58));line-height:.86;white-space:normal;background:var(--ink-evening) 0 0/max(0px,calc(var(--l) + var(--e1)*var(--w))) 100% no-repeat,var(--ink-night) 0 0/max(0px,calc(var(--l) + var(--e2)*var(--w))) 100% no-repeat,var(--ink-dawn) 0 0/var(--page,100vw) 100% no-repeat;-webkit-background-clip:text;background-clip:text}
+ #dawn h1 span{display:block}
+ .say{left:var(--pad);bottom:calc(var(--sill) + 18px)}.say p{font-size:1.25rem;margin-bottom:16px}.buyline .btn{flex:1}.buyline{flex-wrap:nowrap;gap:16px}.buyline .num{white-space:nowrap}
+ #dawn .shade{inset:58% 0 0 0;background:var(--fade) 0 0/8px 100% repeat-x}
+}
+/* a phone with the bars of its browser: no room for two lines under the header, so the headline is one line; on the smallest it stands on the water */
+@media (max-width:760px) and (max-aspect-ratio:1/1) and (min-aspect-ratio:54/100){#dawn h1{font-size:13vw;white-space:nowrap}#dawn h1 span{display:inline}}
+@media (max-width:760px) and (max-aspect-ratio:1/1) and (min-aspect-ratio:60/100){
+ #dawn .view{--fy:.83}
+ #dawn h1{bottom:calc(var(--h) - var(--head) - .98em)}
+ .say{bottom:calc(var(--sill) + 14px)}.say p{font-size:1.125rem;margin-bottom:12px}
+}
+
+/* trial s274: drawn once after the first paint, one in each frame, so that the browser has these programs before a hand asks for them */
+.kin{display:none;position:absolute;left:.3px;top:.4px;width:28px;height:20px;transform:scale(1.013);pointer-events:none;background:var(--tiny-l) 0 0/cover;opacity:.002}
+[data-kin~="1"] .kin:not(.kin--plain,.kin--group,.kin--leaf),[data-kin~="2"] .kin--plain,[data-kin~="3"] .kin--group,[data-kin~="4"] .kin--leaf{display:block}
+.kin--plain{z-index:3;left:40.3px;background:#0e1116;will-change:transform,opacity}
+.kin--leaf{z-index:3;left:120.3px;will-change:transform,opacity}
+.kin--group{z-index:3;left:80.3px;background:none;will-change:transform,opacity}.kin--group i{position:absolute;inset:0;will-change:transform;background:var(--tiny-l) 0 0/cover}.kin--group i+i{inset:5.3px;background:#0e1116}
+@media (max-width:760px) and (max-aspect-ratio:1/1){.kin,.kin--group i,.kin--leaf{background-image:var(--tiny-p)}.kin--plain,.kin--group,.kin--group i+i{background-image:none}}
+[data-square]:not([data-ready]) .btn{border-radius:0}
+/* The offer lies beside Buy and takes no room: with it the block stands exactly where it stands without it. In its first form it stood below, lifted the words by 44 px onto the light sea, and their shade was seen there as a hump. Its field is 44 px high and reaches below its words; the ring encloses the words alone.
+   Where the price stands beside Buy: the price in the upper half of Buy's height, the offer in the lower. Where the price stands under Buy (a block under 275.38 px): the offer beside Buy in two lines, in three where even they do not fit. ?try=below: as before */
+.abreast{position:relative;display:inline-flex}@media (max-width:760px) and (max-aspect-ratio:1/1){.buyline .abreast{flex:1}}
+html.js:not(.below):is([data-offered],:not([data-motion=full])) .abreast .offer{position:absolute;z-index:1;left:calc(100% + 20px);top:calc(50% + .32em - 5px);height:44px;margin:0;padding:5px 0 0;display:flex;align-items:flex-start;text-align:left;text-decoration:none;background-image:none}
+html.js:not(.below):is([data-offered],:not([data-motion=full])) .abreast .offer span{display:block;line-height:1.06;padding-bottom:5px;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}html.js:not(.below):is([data-offered],:not([data-motion=full])) .abreast .offer:focus-visible{outline:none}html.js:not(.below):is([data-offered],:not([data-motion=full])) .abreast .offer:focus-visible span{outline:2px solid currentColor;outline-offset:1px;border-radius:var(--radius)}@media (hover:hover){html.js:not(.below):is([data-offered],:not([data-motion=full])) .abreast .offer:hover span{text-decoration-thickness:2px}}
+@media (max-width:760px) and (max-aspect-ratio:1/1){html.js:not(.below):is([data-offered],:not([data-motion=full])) .abreast .offer{left:calc(100% + 16px)}}
+html.js:not(.below):is([data-offered],:not([data-motion=full])) .buyline .num{position:relative;top:-.85em}
+@media (min-width:761px),(min-aspect-ratio:1001/1000){html.js:not(.below):is([data-offered],:not([data-motion=full])) .say{container-type:inline-size}@container (max-width:275.36px){html.js:not(.below):is([data-offered],:not([data-motion=full])) .buyline .num{top:0}html.js:not(.below):is([data-offered],:not([data-motion=full])) .abreast .offer{top:0;height:100%;min-height:52px;width:6.7em;padding:0;align-items:center;white-space:normal}html.js:not(.below):is([data-offered],:not([data-motion=full])) .abreast .offer span{line-height:1.3;padding-bottom:4px}}@container (max-width:174.98px){html.js:not(.below):is([data-offered],:not([data-motion=full])) .abreast .offer{left:calc(100% + 12px);width:4.3em;font-size:.9375rem}html.js:not(.below):is([data-offered],:not([data-motion=full])) .abreast .offer span{line-height:1.12;text-underline-offset:2px}}}
+html.js.below:is([data-offered],:not([data-motion=full])) .buyline{position:relative;margin-bottom:44px}html.js.below:is([data-offered],:not([data-motion=full])) .abreast{position:static}html.js.below:is([data-offered],:not([data-motion=full])) .abreast .offer{position:absolute;left:0;top:calc(100% + 4px);margin:0}
+/* One shade behind the words, for everybody: the round one and the one in the corner left the first line at 3.4 on the lit rock and showed their edge on the sea. It rises over a long way above the first line and hangs on the words. ?try=oldshade: as before */
+@media (min-width:1001px) and (min-aspect-ratio:1/1){html:not(.oldshade) #dawn .shade{display:none}html:not(.oldshade) .say::before{--u:max(1px,.078125vw);inset:calc(-60*var(--u)) auto auto calc(-56*var(--u));width:calc(616*var(--u));height:calc(390*var(--u));background:url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAE0AAABBCAYAAACUyynLAAAACXBIWXMAAAPoAAAD6AG1e1JrAAABY0lEQVR42u3XyytFURTH8etxucjjXq4BkVCkdL0GBgZKJspjYCCPkaRMMFAUMZBE8i/7rdqr9mBtZew7+AzOPrNv6+y9T6XRnKjgb/KHtkw7yvJgttAhnfhdHs2CdUlNelDm0WzKqmmxXwZQ5tFsyrrT4rA0ZRQxj2bfaq+MyJhMosz3s2qaMgs2I/Mo82h2ADRkWhZlVdYQ82i19L0uyLpsosyj2X42niZsW3ZlDzGP1idTsiEHciwniHk0u5vNylYKdiGXiPnF1k7OOdmRc7mWW8Q82mA6BPblSu7lATGPNpSuGodyI8/ygphHq0tLjuROXuUNsTzaUjoEbATf5QMxj2Z/A8tyKo/yKV+I5dFW5Eye0stvxIhGNKIRjWhEIxrRiEY0ohGNaEQjGtGIRjSiEY1oRCMa0YhGNKIRjWhEIxrRiEY0ohGNaEQjGtGIRjSiEY1oRCMa0YhGNKIRjWj/xA8LJhLqb7++bQAAAABJRU5ErkJggg==) 0 0/100% 100% no-repeat}}
+@media (max-width:760px) and (max-aspect-ratio:1/1){html:not(.oldshade) #dawn .shade{display:none}html:not(.oldshade) .say::before{inset:-260px calc(-1*var(--pad)) auto;height:590px;background:url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAIAAABjCAYAAACxHtHbAAAACXBIWXMAAAPoAAAD6AG1e1JrAAAAn0lEQVQoz+3GPYeCAQAA4LfvlKTykniJI45oaIiGhoaGuOGIhkhEIicpp7rr46fnGSPS3vDwBOUwCggeJsZd4kgCSSIpJI1kkCySQ/JIASkiJaSChEgVqSERUkc+kAbyiTSRFtJGOkgX6SF9ZIAMkS/kGxkhY2SCTJEZMkcWyBJZIT/IGtkgW2SH/CJ75IAckT/kHzkhZ+5y4UmuvPNqbiz+d5VCrEzYAAAAAElFTkSuQmCC) 0 0/100% 100% no-repeat}}

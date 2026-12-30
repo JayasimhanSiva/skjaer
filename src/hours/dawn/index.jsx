@@ -7,7 +7,7 @@ import { useStore } from '../../core/store.js'
 // 05:48. The camera has not moved all day, so yesterday, last night and this morning stand side by side in one frame.
 // This morning is now: first sun runs down the speaker. Point at another hour and it opens until it holds the speaker.
 
-/** For a visitor whose device asks for less movement: the page stands in finished stills, and here it offers what it leaves out. Everybody else never sees the line (.offer, style.css). */
+/** For a visitor whose device asks for less movement: here the camera can be stopped, and started again. Everybody else never sees the line (.offer, style.css). */
 const Offer = () => {
   const full = useStore('motion') === 'full'
   return <button className="text offer" type="button" onClick={() => letMove(!full)}><span>{full ? 'Stop the camera moves' : 'Play the camera moves'}</span></button>

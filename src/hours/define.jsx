@@ -1,8 +1,9 @@
 import { SHARP, entry, srcset, smallest } from '../core/pictures.js'
 import { PHONE } from '../core/env.js'
+import { part } from '../core/again.js'
 
-/** An hour of the day. See CONTRACT.md. */
-export const defineHour = (def) => ({ length: 1.5, way: 1.2, by: 'move', pictures: [], ink: 'dark', under: 0.5, ...def })
+/** An hour of the day. What it loads later (warm, live) is asked for again when it does not come. */
+export const defineHour = (def) => ({ length: 1.5, way: 1.2, by: 'move', pictures: [], ink: 'dark', under: 0.5, ...def, ...(def.warm ? { warm: part(def.warm) } : {}), ...(def.live ? { live: part(def.live) } : {}) })
 
 /** The width a picture has on screen when it covers the window: never smaller than the height asks for, times what SHARP allows. */
 export const cover = (e, zoom = 1, o = 'l') => SHARP[o].map(([m, f]) => `${m} max(${Math.round(100 * f * zoom)}vw, ${Math.round((100 * f * zoom * e.w) / e.h)}vh)`.trim()).join(', ')

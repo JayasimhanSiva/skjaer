@@ -5,8 +5,8 @@
 // whose frames are not there yet does it wait at the hour before, and then catch up.
 import { clamp, env, mix, soft, tried } from './env.js'
 import { join } from './clock.js'
-import { FIRST, film, learn, lineOf, mesh, yields } from './film.js'
-import { entry, file, has, pick } from './pictures.js'
+import { FIRST, film, learn, lineAtStart, lineOf, lineSeen, mesh, yields } from './film.js'
+import { entry, file, has, pick, spare } from './pictures.js'
 import { get, on } from './store.js'
 import { cut, divide, share } from './divide.js'
 import { duskOf, pace as runs, runOf, wayOf } from './places.js'
@@ -69,8 +69,8 @@ let booked = false
 let parts = [], canvas = null, redraw = () => {}, drawn = '', late = null, leave = null
 /** g: where the picture stands. goal: where the scroll stands. el: the layer of the canvas. */
 export const EDGE = tried('divides')
-const GIVES = tried('gives'), LED = tried('edge'), TOO = 500, PASS = 4.5, WAIT = 1500         // PASS: the edge crosses the window in no less than 0.22 s, however fast the hand is. WAIT: so long, in ms, the camera waits for a film once the hand wants on
-/** s387. A film that cannot come in time: its way goes behind the straight edge, as long as it is not there. TOO: so late, in ms, it may be by forecast when the scroll leaves the hour, or so long the camera has stood there. On the phone as before. ?try=noedge: without it. */
+const GIVES = tried('gives'), LED = tried('edge'), TOO = tried('soonedge') ? 500 : 2400, PASS = 4.5, WAIT = 1500         // PASS: the edge crosses the window in no less than 0.22 s, however fast the hand is. WAIT: so long, in ms, the camera waits for a film once the hand wants on
+/** s387. A film that cannot come in time: its way goes behind the straight edge, as long as it is not there. TOO: so late, in ms, it may be by forecast when the scroll leaves the hour, or so long the camera has stood there: half a second until 30 December, and then a slow line showed one straight edge after the other, which looks like a cut. Now such a line gets the light frames (lighten), and the camera rather stands for a moment. On the phone as before. ?try=noedge: without it. */
 export const CUTS = !LED && !env.phone && !tried('noedge')
 export const take = { g: 0, goal: 0, el: null, film: null, head: null, spots: () => [], ask: () => {}, parted: () => {} }        // ask(p): day.js fetches the picture of an hour. head: what the header does on the picture of a move, { ink: [SKJÆR, Buy, Menu] }, or null. spots(): where its words stand (ui/top.js). stops: only for a check that stands still for every picture of a film
 
@@ -146,8 +146,55 @@ const raise = () => {
 const filmOf = (p) => {
   if (!p?.def.film || !has(p.def.film, env.o) || env.reduced || env.saveData || !canvas || broken()) return null
   const key = p.def.film + env.o
-  if (!films.has(key)) { const f = film(p.def.film, p.def.dusk?.[0] ?? p.def.carry?.[1], (x) => { if (FLY === 'all') for (const y of held) if (y !== x) y.more(); if (late || take.film === x) redraw() }, quiet); take.films = films; if (PAUSE) f.passed = () => gone(f) || after(f); films.set(key, f.n >= 24 || location.search.includes('film') ? f : null) }
+  if (!films.has(key)) { const f = make(p, LIGHT === 'all'); take.films = films; films.set(key, f.n >= 24 || location.search.includes('film') ? f : null) }
   return films.get(key)
+}
+const make = (p, light) => { const f = film(p.def.film, p.def.dusk?.[0] ?? p.def.carry?.[1], (x) => { if (FLY === 'all') for (const y of held) if (y !== x) y.more(); if (late || take.film === x) redraw() }, quiet, light && !!entry(p.def.film).light); if (PAUSE) f.passed = () => gone(f) || after(f); return f }
+/**
+ * The light frames, 30 December: the same moves with files a quarter as large (film.js, light). A line under SLOW bytes a ms gets them, so the camera flies there, too, instead of coming too late; and once they are all here and the page rests, the
+ * large ones are fetched after them and take their place (betters). ?try=heavy: never, ?try=light: always and only these, for comparing.
+ */
+const LIGHT = tried('heavy') ? '' : tried('light') ? 'all' : 'slow', SLOW = 2000
+let pace_ = 0
+/** Bytes a ms, as they were seen last. */
+const lineNow = () => (pace_ = lineSeen() || pace_ || lineAtStart()), slowNow = () => { const r = lineNow(); return LIGHT === 'slow' && r > 0 && r < SLOW }
+const lightens = (p, f) => !!f && !f.light && !f.ready && !f.sets() && !!entry(p.def.film).light      // ready: the camera may fly with it already
+/** The move into hour p goes on with the light frames. What has come of the large ones is given up. */
+const lighten = (p) => {
+  const old = filmOf(p); if (!old || old.light) return old
+  const f = make(p, true), k = held.indexOf(old); old.end(); missed.delete(old); if (choice?.f === old) choice = null; films.set(p.def.film + env.o, f)
+  if (k >= 0) { giveBack(old); held[k] = f; f.open(p.i > take.g ? 0 : 1) }
+  if (pace_ > 0 && pace_ < 700) spare()
+  if (import.meta.env.VITE_DAY) (window.__light ??= []).push([Math.round(performance.now()), f.name, Math.round(pace_)])
+  return f
+}
+/** Would the light frames be here much earlier than the rest of the large ones? */
+const heavy = (p, f) => { if (!lightens(p, f) || !slowNow()) return false; const l = entry(p.def.film).light, all = l.at.at(-1); return f.owes() > 1.4 * (all[1] + all[2]) + 300 * pace_ }
+/** A slow line belongs to the camera. next: does the move that comes next, straight after this hour, still lack what it runs with? Otherwise: does any move further on? Then the pictures of the menu and what an hour only adds later wait. */
+export const crowded = (next = false) => {
+  if (LIGHT !== 'slow' || env.reduced || !slowNow()) return false
+  const i = Math.floor(take.g + 1e-6), f = (p) => (p?.i ? filmOf(p) : null)
+  if (next) { const x = f(parts[i + 1]); return !!x && going >= 0 && !x.sets() && !missed.has(x) }
+  return parts.some((p) => p.i > i && f(p)?.sets() === false)
+}
+const finer = new Map()
+/** The large frames after the light ones, while nobody needs the line and the page rests. my: the turn of fetchFilms it belongs to. */
+const betters = async (p, my) => {
+  const key = p.def.film + env.o, f = films.get(key); if (LIGHT !== 'slow' || !f?.light || env.saveData) return
+  const g = finer.get(key) ?? make(p, false), mine = () => my === line && films.get(key) === f, nap = (ms) => new Promise((r) => setTimeout(r, ms)); finer.set(key, g); g.turn = my; g.passed = () => g.turn !== line
+  for (const part of [0, 1]) { let over = false; const job = g.fetch(part).catch(() => {}).then(() => { over = true }); while (!over && mine()) await Promise.race([job, nap(100)]); if (!mine()) { g.halt(); return } }
+  if (g.has < 2) return
+  const takes = () => { films.set(key, g); finer.delete(key); g.passed = () => gone(g) || after(g); f.end(); missed.delete(f); if (import.meta.env.VITE_DAY) (window.__better ??= []).push([Math.round(performance.now()), g.name]) }, still = () => !late && take.goal % 1 === 0 && take.g === take.goal && take.film !== f
+  while (mine()) {
+    if (!held.includes(f) && take.film !== f) return takes()
+    if (still() && !single()) {
+      // it lies on the card as the next move: the large frames are laid beside it, and only when all of them are there they change places
+      const end = p.i > take.g ? 0 : 1; g.open(end); while (mine() && still() && held.includes(f) && !(g.ready && g.full)) await nap(60)
+      if (mine() && still() && held.includes(f) && g.ready && g.full) { held[held.indexOf(f)] = g; giveBack(f); return takes() }
+      g.close()
+    }
+    await nap(250)
+  }
 }
 /**
  * A way between two framings that has no film: the straight edge leads over it, with the scroll (divide.js, slide). pin: the way on which it stands now. A film that comes meanwhile has to wait until the edge has gone through or home.
@@ -206,6 +253,7 @@ const chooses = (k, on) => {
     return
   }
   if (!rate_ && !f.sets()) return                                  // nobody knows the line yet: then the time decides (follow)
+  if (f.short(0, RUN, !on, rate_) > TOO && heavy(p, f)) { lighten(p).fetch(0).catch(() => {}); return }
   const ms = f.short(0, RUN, !on, rate_); choice = { f, on }; if (ms > TOO) missed.add(f)
   if (import.meta.env.VITE_DAY) (window.__cuts ??= []).push({ at: Math.round(performance.now()), way: k, on, late: Math.round(ms), line: Math.round(rate_), by: missed.has(f) ? 'edge' : 'flight', stands: stands(parts[on ? k : k - 1]) })
 }
@@ -320,16 +368,28 @@ export async function fetchFilms(i, way, most, far = false, leapt = false) {
     if (my !== line) return
     const free = left.findIndex(([p]) => !filmOf(p)?.passed()), [[p, part, half_]] = left.splice(STUCK ? 0 : Math.max(0, free), 1)
     if (!taught && (k > 1 || filmOf(p)?.way)) { taught = true; learn(e); await mesh().catch(() => {}); if (my !== line) return }
+    if (lightens(p, filmOf(p)) && !filmOf(p).come() && slowNow()) lighten(p)
     const x = filmOf(p), job = x?.fetch(part, half_).catch(() => {}); if (!job) continue
     if (STUCK) { await job; continue }
     if (free < 0) x.alone = true                  // only stopped ones are left: this one may go
     let over = false; job.then(() => { over = true })
     while (!over && my === line) {
+      if (heavy(p, x)) { lighten(p); left.unshift([p, 0], [p, 1]); break }
       if (!x.alone && x.passed()) { if (!OLDLINE && left.length) x.halt(); if (left.length) { left.push([p, part, half_]); break } x.alone = true }       // stopped on the way: the others first
       await Promise.race([job, new Promise((r) => setTimeout(r, 60))])
     }
   }
   if (!taught && my === line) learn(e)
+  if (LIGHT !== 'slow' || env.saveData || my !== line) return
+  // a slow line: the light frames of all moves that are still ahead come next, before any finer one. Also while somebody only looks at the opening: the time that takes is what the camera needs later
+  if (most < 2) { if (!slowNow()) return; await new Promise((r) => setTimeout(r, 1200)); if (my !== line) return }
+  const ahead = parts.filter((p) => p.i && filmOf(p) && (way > 0 ? p.i > i : p.i <= i)).sort((a, b) => (a.i - b.i) * way)
+  for (const p of ahead) for (const part of [0, 1]) {
+    if (my !== line || !(near.some((q) => filmOf(q)?.light) || slowNow())) break
+    if (lightens(p, filmOf(p)) && slowNow()) lighten(p)
+    const x = filmOf(p); let over = false; const job = x.fetch(part).catch(() => {}).then(() => { over = true }); while (!over && my === line) await Promise.race([job, new Promise((r) => setTimeout(r, 100))])
+  }
+  for (const p of new Set([...near, ...ahead])) { if (my !== line) return; await betters(p, my) }
 }
 
 /* ---------- where the take stands */
@@ -585,6 +645,8 @@ const follow = (_, dt) => {
       take.g = within(next, k, d, now, d > 0 ? Math.min(k, g) : Math.max(k - 1, g)); late.since = late.came0 = now
     } else {
       late.off = late.ramp = undefined; late.waits = true
+      // the camera stands before a move of which nothing has come yet, and the line is slow: the light frames
+      if (next && rest && lightens(parts[k], next) && ((!next.come() && slowNow()) || heavy(parts[k], next))) { lighten(parts[k]); redraw(); return true }
       if (LED && next && rest && now - late.came0 + (here || begun ? 0 : window.opening?.heldFor ?? 0) > WAIT) missed.add(next)
       if (CUTS && next && rest) { chooses(k, d > 0); if (now - late.came0 > TOO && !next.ready && parts[k].def.by !== 'light' && !(k === 1 && d > 0) && !missed.has(next)) { missed.add(next); if (import.meta.env.VITE_DAY) (window.__cuts ??= []).push({ at: Math.round(now), way: k, on: d > 0, by: 'edge, after waiting' }) } }
       // a stop is a stop at an hour, with its words, and not a picture that hangs. A wait too short to read them does not bring them back; when most of the frames are still on the line it will not be short

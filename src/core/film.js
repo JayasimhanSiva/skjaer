@@ -2,6 +2,7 @@
 // picture rests (reel.js): first every eighth (every: every fourth of a move that was rendered with every second step), so that nothing is ever further off than four, then every fourth, every second and the rest, so that at every moment they lie evenly. While the camera
 // moves nothing is sent: it takes the frames it has, at least every fourth.
 import { clamp, env, tried, wide } from './env.js'
+import { whole } from './again.js'
 import { bitmap, entry, has, pick } from './pictures.js'
 import { apart, way } from './between.js'
 import { dots } from './fine.js'
@@ -12,8 +13,7 @@ import world from '../world.json'
 let shape = null
 export const mesh = () => shape ??= (async () => {
   if (!world.file) throw Error('no mesh yet')
-  const r = await fetch(`/pic/${world.file}`, { priority: 'low' }); if (!r.ok) throw Error(`${r.status} world`)
-  const all = await new Response(r.body.pipeThrough(new DecompressionStream('gzip'))).arrayBuffer()
+  const all = await whole(`/pic/${world.file}`, { priority: 'low' }, (r) => new Response(r.body.pipeThrough(new DecompressionStream('gzip'))).arrayBuffer())
   const eye = way(new Float32Array(world.try)), q0 = world.try[0], q1 = world.try[11]
   return { spot: world.spot, cams: [eye(q0), eye(q1), eye((q0 + q1) / 2)], parts: world.parts, points: new Uint16Array(all, 0, world.points * 4), corners: new Uint16Array(all, world.points * 8) }
 })().catch((x) => { shape = null; throw x })
@@ -25,6 +25,15 @@ const MOST = (env.phone ? 110 : 250) * 2 ** 20       // bytes on the card for on
 const went = [], flow = []
 /** Bytes a millisecond that the films have got from the line in the last second, 0: not known. Measured up to now, so a line that has stopped gets slower and slower. */
 export const lineOf = () => { const now = performance.now(), l = flow.filter((e) => now - e[0] < 1000); return l.length < 4 || now - l[0][0] < 150 ? 0 : l.slice(1).reduce((s, e) => s + e[1], 0) / (now - l[0][0]) }
+/** The same, but counted only from the first to the last piece of one answer: a pause between two films does not make the line look slow. */
+let seen = null
+export const lineSeen = () => (seen && performance.now() - seen[0] < 6000 ? seen[1] : 0)
+/** Before any film has come: what the files of the page itself got, counted over the time in which at least one of them arrived. 0: not known, also when everything lay in the cache. */
+export const lineAtStart = () => {
+  let sum = 0, time = 0, end = 0
+  for (const e of performance.getEntriesByType('resource').filter((e) => e.transferSize > 2000 && e.responseEnd > e.responseStart).sort((a, b) => a.responseStart - b.responseStart)) { sum += e.transferSize; time += Math.max(0, e.responseEnd - Math.max(end, e.responseStart)); end = Math.max(end, e.responseEnd) }
+  return sum > 150000 && time > 20 ? sum / time : 0
+}
 /** ms that one more frame of w by h will take, from at least four that have just gone one after the other; 0: not known. */
 export const paceOf = ({ w, h }) => { let i = went.length - 1, px = 0; if (i < 4 || performance.now() - went[i][0] > 3000) return 0; const end = i; while (i > 0 && end - i < 10 && went[i][0] - went[i - 1][0] < 250) px += went[i--][1]; return end - i < 4 ? 0 : ((went[end][0] - went[i][0]) / px) * w * h }
 /** The card learns to draw between two frames, once for all moves and long before the first one that has cameras (fetchFilms in take.js asks when Dawn is at rest). The mesh is on the line only until it is there. */
@@ -43,9 +52,6 @@ const SIX = tried('six')
 /** The move that somebody sees in the first second: it loads and follows as before, every frame in its old order (25 December: with half of them first, 4 to 26 of 100 pictures lay between frames). */
 export const FIRST = 'rise'
 
-/** A window that shows fewer pixels than the large frames have, and a computer with little memory, take the smaller set. */
-const less = () => innerWidth * devicePixelRatio < 1500 || (navigator.deviceMemory ?? 8) <= 4
-
 /** The place of the move after a share t of its scroll, out of 65 places (scripts/pictures/even.mjs): a cubic that never turns back, so the pace has no kink. slope: how fast it goes at its end. */
 const along = (l) => {
   const n = l.length - 1, D = l.slice(1).map((v, i) => v - l[i]), m = l.map((_, i) => (i === 0 ? D[0] : i === n ? D[n - 1] : D[i - 1] * D[i] > 0 ? (2 * D[i - 1] * D[i]) / (D[i - 1] + D[i]) : 0))
@@ -53,21 +59,24 @@ const along = (l) => {
   return at
 }
 
-/** dusk: name of a picture with the camera of the first frame, whose light it already has; it stands before the camera starts, or goes with it over the first frames (def.dusk, def.carry). waits(f): another move is running, so this one is quiet. */
-export function film(name, dusk, changed, waits = () => false) {
-  const large = entry(name), e = large.small && less() ? { ...large, ...large.small } : large, n = e.n, blobs = Array(n), shots = new Map(), busy = new Set()
+/** dusk: name of a picture with the camera of the first frame, whose light it already has; it stands before the camera starts, or goes with it over the first frames (def.dusk, def.carry). waits(f): another move is running, so this one is quiet.
+ *  light: the small frames, for a slow line (take.js, lighten). The camera, its way and its pace are the same, only the files are a quarter as large. A move of every eighth frame has every second one of them. */
+export function film(name, dusk, changed, waits = () => false, light = false) {
+  const large = entry(name), e = light ? { ...large, back: undefined, ...large.light } : large, n = e.n, blobs = Array(n), shots = new Map(), busy = new Set()
   // back: the sea and the rock without the speaker, and its mask, of the frames in which the outline is out of focus (between.js, SPLIT)
   // e.room: how far these backdrops reach past the frame, left, top, right, below, in shares of the frame
   const room = e.room ?? [0, 0, 0, 0], behind = e.back ?? [], spare = e.h > e.w && behind.length > 0, plain = spare && tried('noback'), owed = spare ? [] : behind, hind = new Map(), packs = Array(n), torn = new Set()
-  const all = new Uint8Array([...e.at, ...behind].reduce((s, a) => s + a[2], 0)), jobs = [], base = Math.ceil((n * e.w * e.h * 1.5) / MOST), bytes = (s) => (n / s) * e.w * e.h * 1.5 + (plain ? 0 : behind.length * (spare ? (e.w >> 1) * (1 + room[0] + room[2]) * (e.h >> 1) * (1 + room[1] + room[3]) : 960 * 560) * 4)
+  const all = new Uint8Array([...e.at, ...behind].reduce((s, a) => s + a[2], 0)), jobs = [], base = Math.max(light && (e.every ?? 8) === 8 ? 2 : 1, Math.ceil((n * e.w * e.h * 1.5) / MOST)), bytes = (s) => (n / s) * e.w * e.h * 1.5 + (plain ? 0 : behind.length * (spare ? (e.w >> 1) * (1 + room[0] + room[2]) * (e.h >> 1) * (1 + room[1] + room[3]) : 960 * 560) * 4)
   const C = e.every ?? 8, rush = () => HALF && name !== FIRST && (hasty() || f.keen)      // keen: the camera is late and flies this move (take.js, clear, ?try=keeps)
   // spare: an upright film. Nothing waits for its backdrops: each lies in the file behind the frame it belongs to and goes to the card behind it, and as long as one is missing the picture between two frames is worked out without it, as before they existed. owed: those that something waits for. ?try=noback leaves them out
   let pair_ = -1, with_ = false                              // how the pair that is shown now is drawn: that stays so until the camera is past it, however much arrives meanwhile
   const thrown = new Set()                                  // frames that were on the card and were given back; only for f.why
-  let dir = 1, entry_ = false, coarse = false, hurried = false, opened = 0, late = 0, step = base, want = 0, open = false, on = false, turn = 0, got = 0, k = 0, kb = 0, broke = -1e4
-  const f = { name, n, even: e.even ? along(e.even) : null, grow: e.grow ?? 0, rows: e.rows ?? 1, way: !!e.way, sparse: C < 8, pos: e.pos, w: e.w, h: e.h, geo: e.geo ?? {}, ready: false, half: false, full: false, dusk: null, bytes: all.length, card: bytes(base), whole: bytes(base), least: bytes(Math.max(2, base)) }
+  let dir = 1, entry_ = false, coarse = false, hurried = false, opened = 0, late = 0, step = base, want = 0, open = false, on = false, turn = 0, got = 0, k = 0, kb = 0, broke = -1e4, ended = false
+  const f = { name, light, n, even: e.even ? along(e.even) : null, grow: e.grow ?? 0, rows: e.rows ?? 1, way: !!e.way, sparse: C < 8, pos: e.pos, w: e.w, h: e.h, geo: e.geo ?? {}, ready: false, half: false, full: false, dusk: null, bytes: all.length, card: bytes(base), whole: bytes(base), least: bytes(Math.max(2, base)) }
   /** passed: the camera is past this move and the next one still needs the line (take.js, gone). halt: what is on its way for it stops and goes on later where it was. */
   f.line = null; f.passed = () => false; f.halt = () => { if (f.line) { f.line.gone = true; f.line.abort() } }
+  /** Another set of frames has taken its place: nothing more is fetched for this one. */
+  f.end = () => { ended = true; f.halt() }
   /** How far the picture travels between two places of the way, in shares of the width of a frame. */
   f.apart = (p, q) => apart(f.cam(p), f.cam(q), e.w, e.h, world.spot)
   const stays = (i) => i % C === 0 || i === n - 1, wanted = (i) => stays(i) || i % step === 0, level = (i) => (stays(i) ? 3 : i % (C / 2) === 0 ? 2 : i % (C / 4) === 0 ? 1 : 0)
@@ -79,32 +88,37 @@ export function film(name, dusk, changed, waits = () => false) {
   }
   // upto: the byte of the move at which this part ends, 0: at the end of its file
   const load = async (part, upto) => {
-    if (!part && e.way && !f.cam) fetch(`/pic/${e.way}`, { priority: 'high' }).then((r) => (r.ok ? r.arrayBuffer() : Promise.reject(r.status))).then((b) => { f.cam = way(new Float32Array(b)) }).catch(() => {})      // without it the page shows whole frames
+    if (!part && e.way && !f.cam) whole(`/pic/${e.way}`, { priority: 'high' }, (r) => r.arrayBuffer()).then((b) => { f.cam = way(new Float32Array(b)) }).catch(() => {})      // without it the page shows whole frames
     const again = 1500 - (performance.now() - broke); if (again > 0) await new Promise((r) => setTimeout(r, again))       // a broken line is asked again, but not sixty times a second
-    if (!part && e.top && !f.top) fetch(`/pic/${e.top}`, { priority: 'low' }).then((r) => (r.ok ? r.arrayBuffer() : Promise.reject(r.status))).then((b) => { f.top = new Uint8Array(b) }).catch(() => {})      // how bright the top of each frame is, for the header (head.js)
+    if (!part && e.top && !f.top) whole(`/pic/${e.top}`, { priority: 'low' }, (r) => r.arrayBuffer()).then((b) => { f.top = new Uint8Array(b) }).catch(() => {})      // how bright the top of each frame is, for the header (head.js)
     if (part) await f.fetch(0)
     const from = part ? e.at.findLast(([i]) => stays(i)) : null, start = part ? from[1] + from[2] : 0
     got = Math.max(got, start); if (upto && got >= upto) return
-    for (let whole = false; !whole;) {
-      while (gate || f.passed()) await (gate ?? new Promise((r) => setTimeout(r, 60)))
+    for (let whole = false, fails = 0; !whole;) {
+      while (!ended && (gate || f.passed())) await (gate ?? new Promise((r) => setTimeout(r, 60)))
+      if (ended) throw Error(`${name} is not needed any more`)
       const c = f.line = new AbortController(); running.add(c)
       try {
         // interrupted for a photograph (yields), it goes on where it was; a server that cannot do that sends all of it again
-        const r = await fetch(`/pic/${e.files[part][1]}`, { priority: 'low', signal: c.signal, ...(got > start || upto ? { headers: { Range: `bytes=${got - start}-${upto ? upto - start - 1 : ''}` } } : {}) })
+        const r = await fetch(`/pic/${e.files[part][1]}`, { priority: 'low', signal: c.signal, ...(fails ? { cache: 'no-store' } : {}), ...(got > start || upto ? { headers: { Range: `bytes=${got - start}-${upto ? upto - start - 1 : ''}` } } : {}) })
         if (r.status === 416) break                  // nothing is left of this file
         if (!r.ok) throw Error(`${r.status} ${name}`)
         let skip = r.status === 206 ? 0 : got - start
+        let since = 0, sum = 0
         for (const body = r.body.getReader(); ;) {
           let { done, value } = await body.read()
           if (done) { whole = true; break }
           if (skip) { const s = Math.min(skip, value.length); skip -= s; value = value.subarray(s) }
-          all.set(value, got); got += value.length; flow.push([performance.now(), value.length]); if (flow.length > 600) flow.splice(0, 300)
+          all.set(value, got); got += value.length; if (value.length) fails = 0; const t = performance.now(); if (since) { sum += value.length; if (t - since > 150) seen = [t, sum / (t - since)] } else since = t; flow.push([performance.now(), value.length]); if (flow.length > 600) flow.splice(0, 300)
           for (; k < e.at.length && e.at[k][1] + e.at[k][2] <= got; k++) { const [i, p, l] = e.at[k]; blobs[i] = new Blob([all.subarray(p, p + l)], { type: 'image/avif' }) }
           for (; kb < behind.length && behind[kb][1] + behind[kb][2] <= got; kb++) { const [i, p, l] = behind[kb]; packs[i] = new Blob([all.subarray(p, p + l)], { type: 'image/avif' }) }
           if (spare && part && k === e.at.length) f.has = 2          // every frame is here; the backdrops hold nobody up
           if (open) f.more()
         }
-      } catch (x) { if (!c.gone) throw x } finally { running.delete(c); if (f.line === c) f.line = null }
+      } catch (x) {
+        // broken, and not by us: it goes on where it was after a moment, past the cache. A free host refuses a request now and then
+        if (!c.gone) { if (++fails > 6) throw x; await new Promise((r) => setTimeout(r, [250, 500, 1000, 2000, 3000, 4000][fails - 1])) }
+      } finally { running.delete(c); if (f.line === c) f.line = null }
     }
   }
   const lights = async (mine) => {
@@ -168,6 +182,8 @@ export function film(name, dusk, changed, waits = () => false) {
   /** s383. The frames without which this move does not run: every second one. sets: are they all here from the line? short: how many ms later than the camera the last of them would come to the card, if it began the move in `from` ms and took `run` ms for it: under 0 it runs through. A third in reserve. */
   const bears = (i) => level(i) >= EVERY2 && wanted(i)
   f.sets = () => !e.at.some(([i]) => bears(i) && !blobs[i] && !shots.has(i))
+  /** How many bytes the line still has to bring until then. */
+  f.owes = () => { let end = 0; for (const [i, p, l] of e.at) if (bears(i) && !blobs[i] && !shots.has(i)) end = Math.max(end, p + l); return Math.max(0, end - got) }
   // s387. back: entered from its end. known: the pace of the line when it was seen last, for the moments in which no film arrives
   f.short = (from, run, back = false, known = 0) => {
     const rate = lineOf() || known, each = paceOf(e) || 12; let k = 0, most = -1e9
@@ -286,5 +302,6 @@ export function film(name, dusk, changed, waits = () => false) {
   const first = e.at.findLast(([i]) => stays(i)); f.part = () => Math.min(1, got / (first[1] + first[2]))
   /** Grows as long as something still arrives, from the line or on the card. */
   f.came = () => got + shots.size
+  f.come = () => got
   return f
 }

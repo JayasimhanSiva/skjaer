@@ -8,9 +8,13 @@
     <meta name="theme-color" content="#cfcac8">
     <link rel="icon" type="image/svg+xml" href="/favicon.svg">
     <!-- data-motion: "full", the camera moves; "less", the page stands in finished stills. This attribute is the only place that says so: the styles and core/env.js read it, nobody asks the device again.
-         First the address decides (?motion=full or ?motion=less), then what was chosen here before, then the device. Without scripts nothing can move, so the file itself says "less". Changed only by core/motion.js -->
+         First the address decides (?motion=full or ?motion=less), then what was chosen here before. Everybody else sees the camera move: the walk through the day is what this page is, and it only moves under the own hand.
+         Where the device asks for less movement (on Windows also whoever has only switched off the effects of its windows) the first hour offers, beside Buy, to stop the camera (data-offered), and the menu has the same switch.
+         Without scripts nothing can move, so the file itself says "less". Changed only by core/motion.js -->
     <script>{let m=new URLSearchParams(location.search).get('motion');const ok=/^(full|less)$/;if(!ok.test(m))try{m=localStorage.getItem('skjaer-motion')}catch{}
-    document.documentElement.dataset.motion=ok.test(m)?m:matchMedia('(prefers-reduced-motion: reduce)').matches?'less':'full'}</script>
+    const d=document.documentElement.dataset;d.motion=ok.test(m)?m:'full';if(d.motion==='full'&&matchMedia('(prefers-reduced-motion: reduce)').matches)d.offered=''}
+    // A free host refuses a file now and then. Nothing of the page is given up for that: a picture, a style or a font that did not come is asked for again, three times, later and later
+    addEventListener('error',(e)=>{const t=e.target,n=t&&t.tagName;if(n!=='IMG'&&n!=='LINK')return;const k=+(t.dataset.tries||0);if(k>2)return;t.dataset.tries=k+1;setTimeout(()=>{if(n==='IMG'){if(!t.complete||!t.naturalWidth)t.src=t.src}else{const c=t.cloneNode();t.after(c);t.remove()}},[400,1500,4000][k])},true)</script>
     <!-- trial: the graphics card is asked before the first picture (core/gl.js, core/take.js) -->
     <script>{const c=/[?&]cards=(earlyrest|early)/.exec(location.search)?.[1];if(c&&document.documentElement.dataset.motion==='full'){const one=(n)=>{const e=document.createElement('canvas');performance.mark(`open early ${n} begins`);e.getContext('webgl2',{alpha:true,premultipliedAlpha:true,antialias:false,depth:false,stencil:false,powerPreference:'low-power'});performance.mark(`open early ${n} made`);return e};window.cards=[one(1),c==='early'?one(2):null]}}</script>
     <!-- the box of the opening asks for its own layer only when it is filled (hours/dawn/opening.js), and the arcs are pictures (core/art.js) -->
@@ -39,6 +43,6 @@
         for(const[o,k,q]of rules){const a=shape.is(q),v=shape.high>shape.h&&a!==shape.is(q,shape.high)?(a?'all':'not all'):q;if(o[k]!==v)o[k]=v}}}
     shape.fix();addEventListener('resize',()=>shape.fix())}</script>
     <div id="root"><!--app--></div>
-    <script type="module">requestAnimationFrame(() => setTimeout(() => import('/src/main.jsx'), 0))</script>
+    <script type="module">requestAnimationFrame(() => setTimeout(async () => { for (const ms of [300, 900, 2500, 6000, 0]) try { await import('/src/main.jsx'); break } catch (x) { if (!ms) throw x; await new Promise((r) => setTimeout(r, ms)) } }, 0))</script>
   </body>
 </html>

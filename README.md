@@ -10,7 +10,7 @@ A concept website for a speaker you leave outside. One day on a rock by the sea,
 |---|---|
 | ![Rain on the metal](preview/rain.jpg) | ![The speaker at midnight](preview/night.jpg) |
 
-Scroll slowly: the camera moves from hour to hour without a cut. If your device asks for less movement, the page shows finished still pictures instead. Add [`?motion=full`](https://jayasimhansiva.github.io/skjaer/?motion=full) to the address to see the camera move anyway.
+Scroll slowly: the camera moves from hour to hour without a cut. Whoever prefers finished still pictures can stop the camera, in the menu or with [`?motion=less`](https://jayasimhansiva.github.io/skjaer/?motion=less) in the address. If the device asks for less movement, the first screen offers it, too.
 
 ## How it is made
 
@@ -18,7 +18,8 @@ Scroll slowly: the camera moves from hour to hour without a cut. If your device 
 - GSAP and Lenis for scroll and motion, WebGL shaders for light, water and rain
 - Speaker, rock and sea modelled and rendered in Blender
 - Separate pictures and films for wide and upright screens, in sizes from phone to 4K
-- Respects reduced motion; no tracking and no requests to other websites
+- A slow line gets a lighter set of the camera moves, and a file that does not come is asked for again
+- The camera can be stopped at any time; no tracking and no requests to other websites
 
 ## Run it
 

@@ -21,7 +21,7 @@ import { lineOf, paceOf } from './film.js'
 import { head } from './head.js'
 import INK from './ink.json'
 import { forget, spots } from './words.js'
-import { CUTS, SAY, SEEM, charted, draw, drift, fetchFilms, filmInto, fixed, lane, yearFirst, moves, EDGE, nears, parting, pressed, renewTake, single, size, stand, stands, startTake, take, teach, tide, words, brake } from './take.js'
+import { CUTS, SAY, SEEM, charted, crowded, draw, drift, fetchFilms, filmInto, fixed, lane, yearFirst, moves, EDGE, nears, parting, pressed, renewTake, single, size, stand, stands, startTake, take, teach, tide, words, brake } from './take.js'
 
 const html = document.documentElement
 const parts = []
@@ -588,7 +588,7 @@ const HOLDS = import.meta.env.VITE_DAY ? +(/[?&]holds=(\d+)/.exec(location.searc
 function lets() {
   const q = window.opening; if (!q || q.free) return
   if (scrollY > 2 && scrollY > parts[0].dwell) return q.release('elsewhere')
-  const one = filmInto(parts[1]), two = filmInto(parts[2]), counts = []; if (!one) return q.release('no camera')
+  let one = filmInto(parts[1]), two = filmInto(parts[2]), counts = []; if (!one) return q.release('no camera')
   let ran = 0
   // s383, ?try=oldhold: without it. pace: px a ms of the hand
   const pace_ = () => Math.max(1500, q.on ? (q.sum / Math.max(100, performance.now() - q.on)) * 1000 : 0) / 1000
@@ -615,6 +615,7 @@ function lets() {
   let told = ''
   const look = () => {
     if (q.free) return
+    const a = filmInto(parts[1]) ?? one, b = filmInto(parts[2]); if (a !== one || b !== two) { one = a; two = b; counts = []; ran = 0 }      // a slow line: the light frames have taken their place (take.js, lighten)
     const t = performance.now(), why = (scrollY > parts[0].dwell + 2 && 'elsewhere') || ready(t) || (broken_() ? 'no card' : q.held && t - q.held > HOLDS ? 'forced' : '')
     // for the checks: what the held page is waiting for
     const what = why ? '' : !mixes() ? 'the program' : !one.cam || !one.half ? 'Move 1' : 'Move 2'; if (what && what !== told) { told = what; performance.mark(`open waits for ${what}`) }
@@ -681,7 +682,7 @@ export async function startDay(defs) {
   const wake = () => { if (!awake) { awake = true; ahead() } }
   for (const e of ['pointermove', 'pointerdown', 'wheel', 'touchstart', 'keydown', 'scroll']) addEventListener(e, wake, { once: true, passive: true })
 
-  yard.shut = () => lane(true); yard.first = yearFirst
+  yard.shut = () => lane(true) || crowded(true); yard.first = yearFirst
   wheel(); store.on('motion', renew); lets()
   for (const e of ['wheel', 'keydown', 'pointerdown']) addEventListener(e, wind, { passive: true })
   // a new window size keeps the visitor at the same point of the same hour

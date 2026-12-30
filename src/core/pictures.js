@@ -1,5 +1,6 @@
 // Every picture of the page comes from one table (scripts/pictures/table.mjs). This file only chooses a size and fetches it.
 import manifest from '../pictures.json'
+import { whole } from './again.js'
 import { env, tried } from './env.js'
 
 const BASE = '/pic/'
@@ -25,11 +26,18 @@ export const SHARP = { l: [['(min-resolution: 1.9dppx) and (min-width: 1501px) a
 if (tried('sharp') && env.phone) for (const e of document.querySelectorAll('source[media][sizes]')) if (!e.closest('#dawn')) e.sizes = e.sizes.replace(/^\(min-resolution: 2\.5dppx\) max\((\d+)vw, (\d+)vh\)/, (_, a, b) => `(min-resolution: 2.5dppx) max(${a * 2}vw, ${b * 2}vh)`).replace(/\(min-resolution: 1\.7dppx\) max\((\d+)vw, (\d+)vh\)/, (_, a, b) => `(min-resolution: 1.7dppx) max(${Math.round(a / 0.7)}vw, ${Math.round(b / 0.7)}vh)`).replace('* .43)', '* .92)').replace('* .64)', '* 1)').replace('* .8)', '* 1)')
 /** The opening stands still for as long as somebody looks at it: on a phone it gets twice as much as the hours that pass (main, 25 December). */
 const OPEN = ['day0', 'dawn', 'dawn0', 'dawn_sea']
+/** A very slow line (core/take.js, lighten) gets smaller photographs, too, of everything that has not been asked for yet: 0.62 of the points of the screen. The flight between them needs the line more. */
+let thrift = 1
+export const spare = () => {
+  if (thrift < 1) return; thrift = 0.62
+  for (const im of document.querySelectorAll('main .hour:not(#dawn) picture img')) if (!im.currentSrc && im.sizes !== '100px') for (const e of im.closest('picture').querySelectorAll('source[sizes],img')) e.sizes = e.sizes.replace(/([\d.]+)(vw|vh)/g, (_, n, u) => (n * thrift).toFixed(1) + u)
+}
 /** The size a picture needs to cover a box. */
 export function pick(name, boxW = innerWidth, boxH = env.high, o = env.o) {
   const e = entry(name, o), f = SHARP[env.phone ? (OPEN.includes(name) ? 'open' : 'p') : 'l'].find(([m]) => !m || matchMedia(m).matches)[1]
   const need = Math.max(boxW, (boxH * e.w) / e.h) * Math.min(devicePixelRatio, 3) * f * (e.geo?.near ?? 1)
-  return BASE + (e.files.find(([w]) => w >= need * 0.985) ?? e.files.at(-1))[1]
+  const of = (n) => BASE + (e.files.find(([w]) => w >= n * 0.985) ?? e.files.at(-1))[1], full = of(need)
+  return thrift < 1 && !blobs.has(full) ? of(need * thrift) : full
 }
 
 // Two at a time in the background, so what the visitor asks for is never behind them in the line.
@@ -47,7 +55,7 @@ const next = () => {
 }
 /** Somebody is on the way to an hour whose files still stand in the line: what waits there now goes six at a time, until the line is empty. */
 export const hurry = () => { if (waiting.length) { if (yard.first()) yard.due = true; else lanes = 6; next() } }
-const grab = (url, priority) => fetch(url, { priority }).then((r) => { if (!r.ok) throw Error(`${r.status} ${url}`); return r.blob() })
+const grab = (url, priority) => whole(url, { priority }, (r) => r.blob())
 /** The file, fetched once and kept in memory (small: it stays compressed). `now` jumps the line. */
 export function file(url, { now = false } = {}) {
   const known = blobs.get(url)

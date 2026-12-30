@@ -3,9 +3,10 @@ import { get, on } from '../core/store.js'
 import { go, halt } from '../core/day.js'
 import { env, tried } from '../core/env.js'
 import { head } from '../core/head.js'
-import { look, pressed, take } from '../core/take.js'
+import { crowded, look, pressed, take } from '../core/take.js'
 import { answer } from '../core/early.js'
 import { roll } from './feel.js'
+import { part } from '../core/again.js'
 import { forget } from '../core/words.js'
 import { yard } from '../core/pictures.js'
 import { show as words } from '../hours/colours/index.jsx'
@@ -31,7 +32,7 @@ export function startTop() {
 
   // the menu is fetched when the page has come to rest or when somebody comes near it, and is painted once, unseen, before it is needed
   const button = el.querySelector('.menu'); let menu = null
-  const near = () => menu ??= import('./menu.js').then((m) => m.createMenu())
+  const near = () => menu ??= part(() => import('./menu.js'))().then((m) => m.createMenu())
   const warm = () => near().then((m) => m.warm())
   for (const e of ['pointerenter', 'focusin']) el.addEventListener(e, warm)
   button.addEventListener('pointerdown', warm)
@@ -46,7 +47,7 @@ export function startTop() {
     button.addEventListener('pointerup', (e) => { const d = down; down = null; if (!d || d.id !== e.pointerId || Math.hypot(e.clientX - d.x, e.clientY - d.y) > 14) return; tapped = performance.now(); window.opening?.release?.('press'); turn() })
     button.addEventListener('click', (e) => { if (e.detail && performance.now() - tapped < 800) { tapped = -1e4; return } if (!el.classList.contains('open')) halt(); turn() })
   }
-  if (!env.saveData) setTimeout(() => (window.requestIdleCallback ?? setTimeout)(async () => { if (tried('later')) while (pressed()) await new Promise((r) => setTimeout(r, 200)); while (yard.first()) await new Promise((r) => setTimeout(r, 100)); near().then((m) => m.warm()) }), 4000)
+  if (!env.saveData) setTimeout(() => (window.requestIdleCallback ?? setTimeout)(async () => { if (tried('later')) while (pressed()) await new Promise((r) => setTimeout(r, 200)); while (yard.first()) await new Promise((r) => setTimeout(r, 100)); for (const t = performance.now(); crowded() && performance.now() - t < 60000;) await new Promise((r) => setTimeout(r, 400)); near().then((m) => m.warm()) }), 4000)
   // the line under its words: the browser meets it here and not under somebody's pointer
   const meet = () => { if (!env.reduced && matchMedia('(hover: hover)').matches) setTimeout(() => (window.requestIdleCallback ?? setTimeout)(() => { el.classList.add('meet'); setTimeout(() => el.classList.remove('meet'), 500) }), 1600) }
   on('motion', meet); meet()

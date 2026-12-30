@@ -30,7 +30,8 @@
 /* a phone with the bars of its browser: no room for two lines under the header, so the headline is one line; on the smallest it stands on the water */
 @media (max-width:760px) and (max-aspect-ratio:1/1) and (min-aspect-ratio:54/100){#dawn h1{font-size:13vw;white-space:nowrap}#dawn h1 span{display:inline}}
 @media (max-width:760px) and (max-aspect-ratio:1/1) and (min-aspect-ratio:60/100){
- #dawn .view{--fy:.83}
+ /* the picture is moved down until the strap (.405 of its height) stands under the headline; .83 is as low as it was. Through --fyp, which is a registered number: the scripts read --fy as one */
+ #dawn .view{--fyp:min(.83,tan(atan2(var(--ph)*.405 - var(--head) - var(--page,100vw)*.155,max(.01px,var(--ph) - var(--h)))));--fy:var(--fyp)}
  #dawn h1{bottom:calc(var(--h) - var(--head) - .98em)}
  .say{bottom:calc(var(--sill) + 14px)}.say p{font-size:1.125rem;margin-bottom:12px}
 }
